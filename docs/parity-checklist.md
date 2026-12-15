@@ -1,6 +1,6 @@
-# Orca Desktop: parity checklist (OD-P7)
+# Orca Desktop: parity checklist (OD-P7 and OD-P8)
 
-Built app `dist/Orca Desktop.exe` (portable, pake-cli 3.22.0, see `app/`), opened through its launcher on a throwaway Orca runtime (0.1.0) published through a temporary Cloudflare quick tunnel, written here as `https://<your-orca>.example.com`. The reference is the same tunnel in Microsoft Edge with a separate browser profile. Rows follow `docs/feature-parity.md` FP-01 to FP-53.
+Built app `dist/Orca Desktop.exe` (portable, pake-cli 3.22.0, see `app/`), opened through its launcher on a throwaway Orca runtime (0.1.0) published through a temporary Cloudflare quick tunnel, written here as `https://<your-orca>.example.com`. The reference is the same tunnel in Microsoft Edge with a separate browser profile. Rows follow `docs/feature-parity.md` FP-01 to FP-53. The OD-P7 sections run on a throwaway runtime; the final section, "OD-P8", is the run on a real user tunnel.
 
 ## Environment
 
@@ -107,3 +107,126 @@ N/A rows counted as pass, as in the parity spike.
 | Restart restores the last server and its pairing | pass; first-run screen shows an empty list; a start reached the server page 9.3 s after the process start (WebView2 start, 1.2 s countdown, reachability check through the tunnel) | CDP |
 | Launcher: switch, Escape cancels auto-open, per-origin isolation | pass (`e2e-switch.mjs`: auto-open in 1,304 ms, Escape kept the launcher, server B saw none of A's storage) | CDP, simulation |
 | Link rule and Access chain | pass (`e2e-links.mjs`, `e2e-access.mjs`: external links to the browser, Access and IdP pages in the app, `CF_Authorization` sent on the WebSocket upgrade) | CDP, simulation |
+
+# OD-P8: final acceptance on a real user tunnel
+
+Date of the run: 2026-12-15. The same `dist/Orca Desktop.exe` (8,465,408 bytes) was opened through its launcher on a fresh WebView2 profile and paired to a real user runtime published through a named Cloudflare Tunnel, written here as `https://<your-orca>.example.com`. That runtime is in daily use, so the run was limited to checks that change nothing on it. The tunnel has no Cloudflare Access application, so Access stays not verified.
+
+## OD-P8 environment and method
+
+- Same PC, WebView2 Runtime and display scaling as OD-P7. Orca Web build of the real runtime: sidebar Search shows a Ctrl+K hint, new-tab menu offers terminals, a browser tab and agent chats.
+- Everything ran focus-free: WebView2 remote debugging (CDP: `Runtime.evaluate`, `Input.dispatchMouseEvent`, `Input.dispatchKeyEvent`, `Input.insertText`, `Page.setInterceptFileChooserDialog`, `DOM.setFileInputFiles`, `Page.captureScreenshot`). No OS key or mouse input, no SendKeys, no window brought to the front. The exe was started with `Start-Process -WindowStyle Minimized`; the Tauri window ignores that and opens normal but behind other windows, so it was minimized with `ShowWindow(SW_SHOWMINNOACTIVE)` (OD-D21).
+- Pairing: one link from `orca pair --address wss://<your-orca>.example.com --json` on the main profile (no `--rotate`, the decoded `endpoint` matched), pasted into the launcher through CDP as a raw `orca://pair?code=...` link. The new device appeared in `orca pair devices` when the link was created (3 devices before, 4 after) and was revoked at the end with `orca pair revoke <id>` (3 devices after; the other three untouched).
+- Limits kept: no project, workspace, setting, agent or existing terminal or tab was changed. Tabs opened one at a time and closed right after: one browser tab (loaded `https://example.com` only), one read-only diff view, one cmd terminal tab (`echo`, a BEL character, a pasted line that was not run). Nothing was sent in the chat composer.
+
+## OD-P8 pairing and restart
+
+| Check | Result | Method |
+|---|---|---|
+| Pair through the launcher | pass: Orca Web loaded paired, `location.hash` empty, `history.length` 1, the device's last-seen time moved | CDP |
+| Restart restores pairing and last server | pass: the process was stopped and started again; the page was Orca Web, paired, no pairing prompt, `isSecureContext` true, IndexedDB `orca-web-device-keys` present, ready within 8 s of the start | CDP |
+| Reload | pass: `location.reload()` returned to the paired Orca Web page | CDP |
+
+## OD-P8 open items
+
+| Item | Result | Method |
+|---|---|---|
+| FP-34 browser tab | pass: the new-tab menu has a browser item; a tab for `https://example.com` got the title "Example Domain"; the pane is a remote browser stream rendered by the runtime. The first attempt showed "Browser stream timed out" and one click on Reconnect rendered the page | CDP, Screen |
+| FP-38 voice | not run: Settings search for "voice" and "speech" finds only the Dictation shortcut; the chat composer has a microphone button, and using it needs the WebView2 microphone prompt (`permissions.query` reports `prompt`) | CDP |
+| FP-39 agent | pass: agent chats and agent sessions exist and run on the runtime; none was started. In a new empty chat draft an image pasted through a `ClipboardEvent` became an attachment (20x10 PNG shown as "Image #1") and `Attach file` opened the file chooser; a 15-byte `.txt` set through `DOM.setFileInputFiles` became a file chip. Draft cleared, nothing sent | CDP |
+| FP-49 mobile page | not run: Settings has a "Show Orca Mobile button" setting that is off; turning it on changes a setting | CDP |
+| "Agent finished" toast | pass: two "Agent finished" notifications from agents that were already finishing reached the bridge and `notify` resolved without error (Windows toast display itself not photographed) | CDP |
+| Terminal bell toast | pass: a BEL printed in the cmd terminal with the window minimized produced a "Terminal needs attention" notification through the bridge, resolved without error | CDP |
+| Toast click routing | not run: needs a real click on a Windows toast | - |
+| Live theme following | pass (read only): `<html class="dark">`, `prefers-color-scheme: dark`; no settings changed. A live Windows theme switch was not run | CDP |
+| Chat composer paste and attach | pass (see FP-39, FP-16, FP-25) | CDP |
+| Large diff and real repo views | pass: a 4-file working-tree change list opened; one markdown diff opened in Monaco's diff editor with syntax colours (the file lists are small: +8 -6 in total); stage, revert and commit controls were not used. A 1,200-line diff was not available | CDP, Screen |
+| Ctrl+K palette on this build (OD-D20) | pass: Ctrl+K from the page body opened no palette, as on the throwaway runtime; no Edge comparison | CDP |
+
+## OD-P8 results by row
+
+Result values as above; "not run" means not run on the real runtime (reason in the group below the table). Methods are CDP unless stated.
+
+| ID | Result | Note |
+|---|---|---|
+| FP-01 | pass | launcher paste, fragment removed |
+| FP-02 | not run | needs real input |
+| FP-03 | N/A | no protocol handler |
+| FP-04 | pass | Ed25519 `generateKey` works, IndexedDB keys present, survived restart and reload |
+| FP-05 | pass | server list and auto-open survived restart |
+| FP-06 | not run | needs PC sleep, resume and a network drop |
+| FP-07 | not run | one server only; no second real tunnel |
+| FP-08 | pass (API) | `BroadcastChannel` present |
+| FP-09 | pass | reload returns to the paired page |
+| FP-10 | pass | WebGL2 available; terminal rendered |
+| FP-11 | pass (API) | WebAssembly, `createImageBitmap`, `OffscreenCanvas` present |
+| FP-12 | not run | needs real input |
+| FP-13 | not run | needs a real IME |
+| FP-14 | not run | needs real input |
+| FP-15 | not run | needs real input |
+| FP-16 | pass | image pasted into the chat composer (`ClipboardEvent`), not into a terminal and not from the OS clipboard |
+| FP-17 | not run | clipboard write needs the permission prompt |
+| FP-18 | not run | same |
+| FP-19 | not run | opens the default browser in front |
+| FP-20 | not run | same |
+| FP-21 | not run | same |
+| FP-22 | not run | needs opening a file tab |
+| FP-23 | not run | edits and saves files |
+| FP-24 | not run | native dialog |
+| FP-25 | pass | `Attach file` file chooser filled by CDP |
+| FP-26 | not run | needs a hand drag from Explorer |
+| FP-27 | not run | drag; reorders tabs and worktrees |
+| FP-28 | not run | writes a file to Downloads |
+| FP-29 | N/A | stubbed in Orca Web |
+| FP-30 | not run | needs a PDF file tab |
+| FP-31 | pass (API) | Workers and `OffscreenCanvas` present |
+| FP-32 | not run | needs opening files |
+| FP-33 | not run | needs chat HTML or a plugin panel |
+| FP-34 | pass | browser tab renders `https://example.com` |
+| FP-35 | N/A | stubbed in Orca Web |
+| FP-36 | not run | needs the microphone prompt |
+| FP-37 | not run | device labels need the microphone grant (one audio input listed without labels) |
+| FP-38 | not run | see open items |
+| FP-39 | pass | composer paste and attach; no agent started |
+| FP-40 | not run | needs real input |
+| FP-41 | pass | Ctrl+K opens no palette on this build (OD-D20) |
+| FP-42 | not run | needs real input |
+| FP-43 | not run | terminal tab already closed |
+| FP-44 | pass | Ctrl+= 1.146 to 1.260 `devicePixelRatio`, Ctrl+0 back |
+| FP-45 | pass (read) | dark class and media query agree |
+| FP-46 | not run | needs a real window drag |
+| FP-47 | pass | UI and terminal glyphs rendered in screenshots |
+| FP-48 | not run | the pet is a setting; video not played |
+| FP-49 | not run | see open items |
+| FP-50 | pass | agent-finished and bell notifications delivered |
+| FP-51 | pass | diff rendered in Monaco; scrolling not measured |
+| FP-52 | pass | a 100 ms timer ran 50 times in 5 s with the window minimized |
+| FP-53 | N/A | stubbed in Orca Web |
+
+## OD-P8 counts
+
+N/A rows counted as pass, as in OD-P7.
+
+| Result | Count | Rows |
+|---|---|---|
+| pass | 23 | FP-01, 03 to 05, 08 to 11, 16, 25, 29, 31, 34, 35, 39, 41, 44, 45, 47, 50 to 53 |
+| pass-with-fix | 0 | - |
+| fail | 0 | - |
+| not run | 30 | FP-02, 06, 07, 12 to 15, 17 to 24, 26 to 28, 30, 32, 33, 36 to 38, 40, 42, 43, 46, 48, 49 |
+
+## Needs real input
+
+Not run because they need OS input, a native dialog or a window in front. UD-16 forbids them without approval; run them as one batch on the real tunnel:
+
+- OS accelerators and terminal keys: FP-02 (Ctrl+A/C/X/V in inputs), FP-12 (terminal Ctrl+A/X/C/Z), FP-14 (terminal Ctrl+Shift+A/C), FP-15 (terminal Ctrl+V, Ctrl+Shift+V, Shift+Insert), FP-16 image paste into a terminal from the Windows clipboard, FP-40 Ctrl+F, FP-42 key collision walk (Ctrl+W, Alt+Left, F5, F11).
+- IME: FP-13 with a real Windows IME.
+- Drag: FP-26 from Explorer, FP-27 tab and worktree reordering, FP-46 window corner.
+- Prompts and dialogs: FP-17, FP-18 and FP-36 (clipboard and microphone prompts), FP-24 (`beforeunload`), FP-38 (dictation).
+- Windows in front: FP-19, FP-20, FP-21 (links opening the default browser).
+- App shell: tray click, hide-on-close click, second start, toast click routing, a live Windows theme switch (FP-45), PC sleep and resume (FP-06).
+
+Not run for a different reason (the check would change the real runtime or needs a second server): FP-07, FP-22, FP-23, FP-28, FP-30, FP-32, FP-33, FP-37, FP-43, FP-48, FP-49.
+
+## OD-P8 cleanup
+
+The device was revoked (3 devices before the pairing, 4 during, 3 after, the other three unchanged), the app was closed, the test profile folder `%APPDATA%\Orca Desktop` (it did not exist before the run) and the scratch files were deleted. The small test image (20x10 PNG) and text file (15 bytes) that the composer attach may have uploaded to the runtime's temporary folder were not removed from the runtime.
