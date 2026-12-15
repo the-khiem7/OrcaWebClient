@@ -1,0 +1,38 @@
+// Orca Desktop: key handling on top of --disabled-web-shortcuts. Native calls go through the bridge (no IPC on remote pages).
+//  - plain F11: native window fullscreen (Ctrl+Shift+F11 stays with Orca);
+//  - Ctrl+= / Ctrl+- / Ctrl+0 (and numpad): native WebView zoom when the page did not take the key; the level is kept
+//    per server in localStorage "htmlZoom" and applied again on every page load;
+//  - Ctrl+P that Orca did not claim is cancelled (it would open WebView2's print preview).
+(function () {
+  "use strict";
+  var B = window.__odBridge;
+  if (!B || window.__odKeys) return;
+  window.__odKeys = true;
+  document.addEventListener("keydown", function (e) {
+    if (!e.isTrusted || e.repeat || e.key !== "F11" || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
+    e.preventDefault();
+    B.call("fullscreen-toggle").catch(function () {});
+  }, true);
+
+  var zoom = 100;
+  try { var s = parseFloat(localStorage.getItem("htmlZoom")); if (isFinite(s)) zoom = s; } catch (e) { /* ignore */ }
+  function setZoom(p) {
+    zoom = Math.max(30, Math.min(200, Math.round(p)));
+    try { localStorage.setItem("htmlZoom", zoom + "%"); } catch (e) { /* ignore */ }
+    B.call("set-zoom", { percent: zoom }).catch(function () {});
+  }
+  B.call("set-zoom", { percent: zoom }).catch(function () {});
+  window.addEventListener("keydown", function (e) {
+    if (!e.isTrusted || e.defaultPrevented || !e.ctrlKey || e.altKey || e.metaKey) return;
+    var k = e.key, c = e.code;
+    if (k === "=" || k === "+" || c === "NumpadAdd") setZoom(zoom + 10);
+    else if ((k === "-" || c === "NumpadSubtract") && !e.shiftKey) setZoom(zoom - 10);
+    else if ((k === "0" || c === "Numpad0") && !e.shiftKey) setZoom(100);
+    else return;
+    e.preventDefault();
+  });
+  window.addEventListener("keydown", function (e) {
+    if (!e.isTrusted || e.defaultPrevented) return;
+    if (e.ctrlKey && !e.shiftKey && !e.altKey && !e.metaKey && e.key && e.key.toLowerCase() === "p") e.preventDefault();
+  });
+})();

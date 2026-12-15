@@ -1,0 +1,28 @@
+:root { color-scheme: light dark; --bg:#fff; --fg:#1b1f24; --muted:#667085; --line:#d0d5dd; --accent:#0b6bcb; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14161a; --fg:#e6e8eb; --muted:#9aa4b2; --line:#2c313a; --accent:#4c9aff; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width:640px; margin:0 auto; padding:32px 20px 48px; }
+h1 { font-size:22px; margin:0 0 4px; }
+h2 { font-size:15px; margin:28px 0 8px; }
+.sub, .muted { color:var(--muted); margin:0 0 16px; }
+label { display:block; margin-bottom:6px; font-weight:600; }
+.options label { font-weight:400; }
+input[type=text] { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:transparent; color:inherit; font:inherit; }
+input[type=text]:focus { outline:2px solid var(--accent); outline-offset:0; }
+button { padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+button:hover { border-color:var(--accent); }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+.row { display:flex; gap:8px; margin-top:8px; }
+.msg { min-height:20px; margin:8px 0 0; color:var(--muted); }
+.msg.error { color:#d92d20; }
+ul { list-style:none; margin:0; padding:0; }
+li { display:flex; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--line); }
+li .info { flex:1; min-width:0; }
+li .name { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+li .url { color:var(--muted); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+li .badge { font-size:11px; border:1px solid var(--line); border-radius:10px; padding:0 6px; color:var(--muted); }
+#opening { border:1px solid var(--accent); border-radius:6px; padding:8px 12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; }
+#opening p { margin:0; }
+kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px; font-size:12px; }
+[hidden] { display:none !important; }
