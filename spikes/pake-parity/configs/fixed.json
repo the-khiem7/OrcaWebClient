@@ -1,0 +1,18 @@
+{
+  "name": "OD Parity Spike",
+  "targets": "x64",
+  "keepBinary": true,
+  "debug": true,
+  "disabledWebShortcuts": true,
+  "showSystemTray": true,
+  "hideOnClose": true,
+  "minWidth": 800,
+  "minHeight": 560,
+  "inject": [
+    "inject/od-clipboard.js",
+    "inject/od-keys.js",
+    "inject/od-links.js",
+    "inject/od-notify.js",
+    "inject/od-theme.js"
+  ]
+}

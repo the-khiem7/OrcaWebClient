@@ -1,0 +1,6 @@
+{
+  "name": "OD Parity Spike",
+  "targets": "x64",
+  "keepBinary": true,
+  "debug": true
+}
