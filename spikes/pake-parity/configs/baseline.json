@@ -1,5 +1,5 @@
 {
-  "name": "OD Parity Spike",
+  "name": "OWC Parity Spike",
   "targets": "x64",
   "keepBinary": true,
   "debug": true

@@ -1,7 +1,7 @@
 # Start a built spike app with WebView2 remote debugging on a port.
 #   .\launch.ps1 -Variant baseline -Port 9222
-param([string]$Variant = 'baseline', [int]$Port = 9222, [string]$ExeName = 'OD Parity Spike.exe', [switch]$NoDebugPort)
-$exe = Join-Path $env:TEMP "od-pake\$Variant\$ExeName"
+param([string]$Variant = 'baseline', [int]$Port = 9222, [string]$ExeName = 'OWC Parity Spike.exe', [switch]$NoDebugPort)
+$exe = Join-Path $env:TEMP "owc-pake\$Variant\$ExeName"
 if (-not $NoDebugPort) { $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=$Port" }
 $p = Start-Process -FilePath $exe -PassThru
 if (-not $NoDebugPort) {

@@ -1,11 +1,11 @@
-/* Orca Desktop launcher: server list, last-used auto-open, add/rename/remove.
- * Storage: localStorage key "orca.desktop.launcher.v1" in the launcher's own origin.
+/* Orca Web Client launcher: server list, last-used auto-open, add/rename/remove.
+ * Storage: localStorage key "orca.webclient.launcher.v1" in the launcher's own origin.
  * It never stores a pairing code: a code in the input is used for one navigation only.
  */
 (function () {
   "use strict";
   var P = window.OrcaLauncherParse;
-  var KEY = "orca.desktop.launcher.v1";
+  var KEY = "orca.webclient.launcher.v1";
   var AUTO_OPEN_DELAY_MS = 1200;
   var PREFLIGHT_TIMEOUT_MS = 6000;
   var MAX_SERVERS = 50;
@@ -113,7 +113,7 @@
       state.lastId = server.id;
       save();
       // window.name survives cross-origin navigation in the same tab; the inject script reads it.
-      window.name = "orca-desktop:" + server.origin;
+      window.name = "orca-web-client:" + server.origin;
       window.location.assign(entryUrl(server, oneShot));
     }
   }
@@ -125,7 +125,7 @@
     b.style.marginLeft = "8px";
     b.addEventListener("click", function () {
       server.lastUsedAt = Date.now(); state.lastId = server.id; save();
-      window.name = "orca-desktop:" + server.origin;
+      window.name = "orca-web-client:" + server.origin;
       window.location.assign(entryUrl(server, oneShot));
     });
     p.appendChild(b);

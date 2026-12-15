@@ -1,6 +1,6 @@
 # Helpers dot-sourced by the manual test steps: . .\tests\lib.ps1
 $script:Root = Split-Path $PSScriptRoot
-$script:Tmp = Join-Path $env:TEMP 'od-pake'
+$script:Tmp = Join-Path $env:TEMP 'owc-pake'
 function Cdp { node (Join-Path $script:Root 'cdp.mjs') @args }
 function Keys { & (Join-Path $script:Root 'sendkeys.ps1') -Keys $args }
 function Klear { Cdp eval 'window.__kl.length=0' | Out-Null }

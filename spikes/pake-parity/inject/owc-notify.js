@@ -1,4 +1,4 @@
-// Orca Desktop: native Windows notifications for "agent finished" and terminal bells.
+// Orca Web Client: native Windows notifications for "agent finished" and terminal bells.
 //
 // Orca Web already decides when to notify: its store calls
 // window.api.notifications.dispatch(payload) with payload.source
@@ -27,7 +27,7 @@
   // these methods and forwards the rest to the original.
   function patch(api) {
     const original = api.notifications;
-    if (!original || window.__odNotify) return true;
+    if (!original || window.__owcNotify) return true;
     const overrides = {
       dispatch(payload = {}) {
         try {
@@ -36,7 +36,7 @@
             tag: payload.notificationId || payload.paneKey || undefined,
           });
           note.onclick = () => window.focus();
-          window.__odLastNotification = { at: Date.now(), source: payload.source };
+          window.__owcLastNotification = { at: Date.now(), source: payload.source };
           return Promise.resolve({ delivered: true });
         } catch (error) {
           return Promise.resolve({ delivered: false, reason: String(error) });
@@ -62,7 +62,7 @@
     } catch (_) {
       return false;
     }
-    window.__odNotify = true;
+    window.__owcNotify = true;
     return true;
   }
 

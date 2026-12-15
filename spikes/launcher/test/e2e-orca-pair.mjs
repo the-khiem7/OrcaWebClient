@@ -9,9 +9,9 @@ await waitFor(cdp, "!!document.getElementById('input')");
 await cdp.eval(`document.getElementById('input').value=${JSON.stringify(link)}; document.getElementById('add-connect').click(); true`);
 await waitFor(cdp, `location.protocol==='https:' && document.readyState==='complete'`, 30000);
 await sleep(12000);
-const st = await cdp.eval(`(async()=>({path:location.pathname, hashKept: location.hash.length>0, title:document.title, inject:document.documentElement.dataset.orcaDesktop||null, lsKeys:Object.keys(localStorage).filter(k=>k.startsWith('orca.web')).map(k=>k.replace(/[0-9a-f-]{36}/g,'<id>')), dbs:(await indexedDB.databases()).map(d=>d.name), secure:isSecureContext, launcherStored: null}))()`);
+const st = await cdp.eval(`(async()=>({path:location.pathname, hashKept: location.hash.length>0, title:document.title, inject:document.documentElement.dataset.orcaWebClient||null, lsKeys:Object.keys(localStorage).filter(k=>k.startsWith('orca.web')).map(k=>k.replace(/[0-9a-f-]{36}/g,'<id>')), dbs:(await indexedDB.databases()).map(d=>d.name), secure:isSecureContext, launcherStored: null}))()`);
 console.log(JSON.stringify(st, null, 1));
-await cdp.screenshot(process.env.TEMP + "/od-spike/launcher-orca-1.png");
+await cdp.screenshot(process.env.TEMP + "/owc-spike/launcher-orca-1.png");
 cdp.close();
 
 

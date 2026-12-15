@@ -1,5 +1,5 @@
 # Captures only the spike app's own window (PrintWindow, PW_RENDERFULLCONTENT), so no other window ends up in the image.
-param([string]$Out = "$env:TEMP\od-spike\launcher-window.png", [string]$Process = 'OrcaLauncherSpike')
+param([string]$Out = "$env:TEMP\owc-spike\launcher-window.png", [string]$Process = 'OrcaLauncherSpike')
 Add-Type -AssemblyName System.Drawing
 Add-Type @"
 using System; using System.Runtime.InteropServices;

@@ -1,7 +1,7 @@
 # Rebuild a spike app with the local pake-cli.
 #   .\build.ps1 -Url https://<your-orca>.example.com/ -Variant baseline
 # Reads configs\<Variant>.json (camelCase Pake options), builds, and copies the exe to
-# $env:TEMP\od-pake\<Variant>\ . The URL is a parameter so it never lands in the repo.
+# $env:TEMP\owc-pake\<Variant>\ . The URL is a parameter so it never lands in the repo.
 param(
   [Parameter(Mandatory)][string]$Url,
   [string]$Variant = 'baseline',
@@ -10,7 +10,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
 $src = Join-Path $here "configs\$Variant.json"
-$outDir = Join-Path $env:TEMP "od-pake\$Variant"
+$outDir = Join-Path $env:TEMP "owc-pake\$Variant"
 New-Item -ItemType Directory -Force $outDir | Out-Null
 # Pake resolves --inject paths against the working directory; make them absolute.
 $json = Get-Content $src -Raw | ConvertFrom-Json
@@ -18,7 +18,7 @@ if ($json.inject) { $json.inject = @($json.inject | ForEach-Object { Join-Path $
 $cfg = Join-Path $outDir 'pake-config.json'
 $json | ConvertTo-Json -Depth 5 | Set-Content $cfg
 # Short cargo target dir: the pnpm store path under node_modules exceeds MAX_PATH (LNK1104).
-$env:CARGO_TARGET_DIR = Join-Path $env:TEMP 'od-pake\t'
+$env:CARGO_TARGET_DIR = Join-Path $env:TEMP 'owc-pake\t'
 # Run from a scratch dir so the installer/exe lands there.
 Push-Location $outDir
 $sw = [Diagnostics.Stopwatch]::StartNew()

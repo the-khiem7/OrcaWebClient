@@ -5,7 +5,7 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 export default async ({ send, ev, sleep }) => {
-  const dir = join(process.env.TEMP, "od-pake");
+  const dir = join(process.env.TEMP, "owc-pake");
   const txt = join(dir, "drop-test.txt");
   const png = join(dir, "drop-test.png");
   writeFileSync(txt, "drop me");

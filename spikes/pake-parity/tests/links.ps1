@@ -22,7 +22,7 @@ $cases = [ordered]@{
   'window.open(blob pdf) (PDF viewer "open")'                   = "(()=>{const u=URL.createObjectURL(new Blob(['%PDF-1.4\n%%EOF'],{type:'application/pdf'})); const w=window.open(u); return w?'window':'null'})()"
 }
 $rows = @()
-$pid0 = (Get-Process 'OD Parity Spike').Id
+$pid0 = (Get-Process 'OWC Parity Spike').Id
 foreach ($name in $cases.Keys) {
   Cdp eval 'window.__marker=1; 1' | Out-Null
   $t0 = Get-Date

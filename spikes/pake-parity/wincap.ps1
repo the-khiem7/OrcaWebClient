@@ -1,5 +1,5 @@
 # Capture the spike window (including native dialogs on top of it) as PNG.
-param([Parameter(Mandatory)][string]$Out, [string]$Proc = 'OD Parity Spike', [switch]$Screen)
+param([Parameter(Mandatory)][string]$Out, [string]$Proc = 'OWC Parity Spike', [switch]$Screen)
 Add-Type -AssemblyName System.Drawing, System.Windows.Forms
 Add-Type -TypeDefinition @"
 using System; using System.Runtime.InteropServices;

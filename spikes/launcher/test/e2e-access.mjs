@@ -9,10 +9,10 @@ cdp.on((d) => { if (d.method === "Page.frameNavigated" && !d.params.frame.parent
 const external = [];
 await waitFor(cdp, "!!document.getElementById('input')");
 await cdp.eval(`document.getElementById('input').value='https://orca-sim.example.test:${PORT}'; document.getElementById('add-connect').click(); true`);
-await waitFor(cdp, `location.host.startsWith('myteam.cloudflareaccess.com') && !!document.getElementById('idp') && document.documentElement.dataset.orcaDesktop==='1'`);
-const onLogin = await cdp.eval(`({href:location.href.replace(/\\?.*/,'?...'), tab: !!document.getElementById('orca-desktop-switch'), inject: document.documentElement.dataset.orcaDesktop||null})`);
+await waitFor(cdp, `location.host.startsWith('myteam.cloudflareaccess.com') && !!document.getElementById('idp') && document.documentElement.dataset.orcaWebClient==='1'`);
+const onLogin = await cdp.eval(`({href:location.href.replace(/\\?.*/,'?...'), tab: !!document.getElementById('orca-web-client-switch'), inject: document.documentElement.dataset.orcaWebClient||null})`);
 await cdp.clickSelector("#idp");
-await waitFor(cdp, `location.host.startsWith('accounts.google.com') && !!document.getElementById('cont') && document.documentElement.dataset.orcaDesktop==='1'`);
+await waitFor(cdp, `location.host.startsWith('accounts.google.com') && !!document.getElementById('cont') && document.documentElement.dataset.orcaWebClient==='1'`);
 await cdp.clickSelector("#cont"); 
 await waitFor(cdp, `location.host==='orca-sim.example.test:${PORT}' && !!window.__t`, 25000);
 await sleep(800);

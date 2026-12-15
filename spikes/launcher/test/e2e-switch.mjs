@@ -43,14 +43,14 @@ out.B_beforeStore = await cdp.eval(`__t.readStore()`);
 await cdp.eval(`__t.store()`);
 // Back to the launcher with the floating tab, then open A from the list.
 // The tab sits mostly below the bottom edge; a user hovers the visible strip, then clicks.
-const strip = await cdp.eval(`(()=>{const r=document.getElementById("orca-desktop-switch").getBoundingClientRect();return {x:r.x+r.width/2,y:r.top+3,visiblePx:Math.round(innerHeight-r.top)}})()`);
+const strip = await cdp.eval(`(()=>{const r=document.getElementById("orca-web-client-switch").getBoundingClientRect();return {x:r.x+r.width/2,y:r.top+3,visiblePx:Math.round(innerHeight-r.top)}})()`);
 out.tabVisibleStripPx = strip.visiblePx;
 await cdp.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: strip.x, y: strip.y }); await sleep(300);
 const h = await cdp.eval("innerHeight"); await cdp.click(strip.x, h - 8);
 await waitFor(cdp, `location.origin==='http://tauri.localhost' && document.getElementById('list').children.length===2`);
 out.launcherList = await cdp.eval(`[...document.querySelectorAll('#list li')].map(li=>li.querySelector('.url').textContent+(li.querySelector('.badge')?' (last used)':''))`);
-out.dedupe = await cdp.eval(`(()=>{document.getElementById('input').value='${A.toUpperCase().replace("HTTPS","https")}/web-index.html'; document.getElementById('add-only').click(); return {count: JSON.parse(localStorage.getItem('orca.desktop.launcher.v1')).servers.length, msg: document.getElementById('msg').textContent}})()`);
-out.storedSchema = await cdp.eval(`(()=>{const s=JSON.parse(localStorage.getItem('orca.desktop.launcher.v1')); return {keys:Object.keys(s), serverKeys:Object.keys(s.servers[0])}})()`);
+out.dedupe = await cdp.eval(`(()=>{document.getElementById('input').value='${A.toUpperCase().replace("HTTPS","https")}/web-index.html'; document.getElementById('add-only').click(); return {count: JSON.parse(localStorage.getItem('orca.webclient.launcher.v1')).servers.length, msg: document.getElementById('msg').textContent}})()`);
+out.storedSchema = await cdp.eval(`(()=>{const s=JSON.parse(localStorage.getItem('orca.webclient.launcher.v1')); return {keys:Object.keys(s), serverKeys:Object.keys(s.servers[0])}})()`);
 await cdp.eval(`[...document.querySelectorAll('#list li')].find(li=>li.querySelector('.url').textContent==='${A}').querySelector('button.primary').click(); true`);
 await waitFor(cdp, `location.origin==='${A}' && !!window.__t`);
 out.A_afterRoundTrip = await cdp.eval(`__t.readStore()`);

@@ -4,7 +4,7 @@
 #   .\sendkeys.ps1 -Keys 'Ctrl+Shift+H','Alt+Left'
 #   .\sendkeys.ps1 -Click 400,300 [-Right]         client-area offset in physical px
 #   .\sendkeys.ps1 -Text 'abc'                     plain typing
-param([string[]]$Keys, [int[]]$Click, [switch]$Right, [string]$Text, [string]$Proc = 'OD Parity Spike', [int]$DelayMs = 150)
+param([string[]]$Keys, [int[]]$Click, [switch]$Right, [string]$Text, [string]$Proc = 'OWC Parity Spike', [int]$DelayMs = 150)
 Add-Type -TypeDefinition @"
 using System; using System.Runtime.InteropServices;
 public class W {

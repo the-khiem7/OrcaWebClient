@@ -1,5 +1,5 @@
 # Terminal key test with real OS key presses. Starts a PowerShell ReadKey loop in the
-# focused Orca terminal that appends each received character code to %TEMP%\od-pake\keys.txt,
+# focused Orca terminal that appends each received character code to %TEMP%\owc-pake\keys.txt,
 # then sends each key and reports what the shell received.
 # Expected in Edge: Ctrl+A=1, Ctrl+X=24, Ctrl+C=3 (no selection), Ctrl+Z=26,
 # Ctrl+V / Ctrl+Shift+V / Shift+Insert = clipboard text exactly once ("ab" = 97,98).

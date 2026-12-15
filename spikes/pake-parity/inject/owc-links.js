@@ -1,4 +1,4 @@
-// Orca Desktop: route the two window.open patterns Pake gets wrong for Orca Web.
+// Orca Web Client: route the two window.open patterns Pake gets wrong for Orca Web.
 //
 // 1. Terminal links. xterm opens a link with `w = window.open(); w.opener = null;
 //    w.location.href = url`. Pake lets blank popups through as in-app windows,
@@ -73,7 +73,7 @@
     }
     return pakeOpen.call(window, url, name, specs);
   };
-  window.__odLinks = true;
+  window.__owcLinks = true;
 })();
 
 

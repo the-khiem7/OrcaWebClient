@@ -1,4 +1,4 @@
-// Orca Desktop: key handling on top of --disabled-web-shortcuts.
+// Orca Web Client: key handling on top of --disabled-web-shortcuts.
 //
 // --disabled-web-shortcuts removes Pake's Ctrl+R/W/Q/L, Ctrl+Shift+H, Ctrl+[ ],
 // Alt+Left/Right, zoom keys and its F11 handler, which collide with Orca's own
@@ -49,5 +49,5 @@
       event.preventDefault();
     }
   });
-  window.__odKeys = true;
+  window.__owcKeys = true;
 })();

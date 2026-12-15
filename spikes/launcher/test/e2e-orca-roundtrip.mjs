@@ -11,7 +11,7 @@ const origin = await c.eval(`location.origin`);
 await c.send("Input.dispatchKeyEvent", { type: "rawKeyDown", modifiers: 11, code: "KeyS", key: "S", windowsVirtualKeyCode: 83 });
 await c.send("Input.dispatchKeyEvent", { type: "keyUp", modifiers: 11, code: "KeyS", key: "S", windowsVirtualKeyCode: 83 });
 await waitFor(c, `location.origin==='http://tauri.localhost' && document.querySelectorAll('#list li').length===1`);
-out.launcherStoredNoCode = await c.eval(`!/pairing|code=/i.test(localStorage.getItem('orca.desktop.launcher.v1'))`);
+out.launcherStoredNoCode = await c.eval(`!/pairing|code=/i.test(localStorage.getItem('orca.webclient.launcher.v1'))`);
 await c.eval(`document.querySelector('#list li button.primary').click(), true`);
 await waitFor(c, `location.origin===${JSON.stringify(origin)} && document.readyState==='complete'`, 30000);
 await sleep(8000);

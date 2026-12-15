@@ -9,7 +9,7 @@
   window.addEventListener("message", function (e) {
     if (e.source !== window.parent) return;
     var d = e.data;
-    if (!d || d.type !== "orca-desktop:open-external" || typeof d.url !== "string") return;
+    if (!d || d.type !== "orca-web-client:open-external" || typeof d.url !== "string") return;
     var u;
     try { u = new URL(d.url); } catch (x) { return; }
     if (u.protocol !== "https:" && u.protocol !== "http:") return;
@@ -19,12 +19,12 @@
     recent.push(now);
     var internals = window.__TAURI_INTERNALS__;
     if (!internals || typeof internals.invoke !== "function") {
-      window.parent.postMessage({ type: "orca-desktop:open-result", ok: false, error: "no IPC" }, "*");
+      window.parent.postMessage({ type: "orca-web-client:open-result", ok: false, error: "no IPC" }, "*");
       return;
     }
     internals.invoke("plugin:opener|open_url", { url: u.href }).then(
-      function () { window.parent.postMessage({ type: "orca-desktop:open-result", ok: true, url: u.href }, "*"); },
-      function (err) { window.parent.postMessage({ type: "orca-desktop:open-result", ok: false, error: String(err) }, "*"); }
+      function () { window.parent.postMessage({ type: "orca-web-client:open-result", ok: true, url: u.href }, "*"); },
+      function (err) { window.parent.postMessage({ type: "orca-web-client:open-result", ok: false, error: String(err) }, "*"); }
     );
   });
 })();

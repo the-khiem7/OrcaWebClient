@@ -1,4 +1,4 @@
-/* Orca Desktop inject script (Pake --inject). Pake wraps it in a window DOMContentLoaded listener and adds it
+/* Orca Web Client inject script (Pake --inject). Pake wraps it in a window DOMContentLoaded listener and adds it
  * as a main-frame initialization script, so it runs once per document load in the main frame.
  * - Local launcher page: does nothing.
  * - Remote page (an Orca server or an Access/IdP login page):
@@ -13,13 +13,13 @@
   var LAUNCHER_ORIGIN = "http://tauri.localhost";          // Tauri's Windows origin for packaged assets
   var LAUNCHER_URL = LAUNCHER_ORIGIN + "/index.html#switch";
   var BRIDGE_URL = LAUNCHER_ORIGIN + "/bridge.html";
-  var NAME_PREFIX = "orca-desktop:";
-  var HIDE_KEY = "orca.desktop.switchTab.hidden";
+  var NAME_PREFIX = "orca-web-client:";
+  var HIDE_KEY = "orca.webclient.switchTab.hidden";
 
   if (location.origin === LAUNCHER_ORIGIN || location.protocol === "tauri:" || location.protocol === "about:") return;
   if (location.protocol !== "https:" && !(location.protocol === "http:" && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))) return;
 
-  try { document.documentElement.setAttribute("data-orca-desktop", "1"); } catch (e) { /* ignore */ }
+  try { document.documentElement.setAttribute("data-orca-web-client", "1"); } catch (e) { /* ignore */ }
 
   // ---- link rule -------------------------------------------------------
   function esc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
@@ -80,7 +80,7 @@
     });
     (document.body || document.documentElement).appendChild(bridgeFrame);
   }
-  function post(url) { bridgeFrame.contentWindow.postMessage({ type: "orca-desktop:open-external", url: url }, LAUNCHER_ORIGIN); }
+  function post(url) { bridgeFrame.contentWindow.postMessage({ type: "orca-web-client:open-external", url: url }, LAUNCHER_ORIGIN); }
   function openExternal(url) {
     ensureBridge();
     if (bridgeReady) post(url); else queue.push(url);
@@ -151,7 +151,7 @@
     if (tab || !document.body) return;
     tab = document.createElement("button");
     tab.type = "button";
-    tab.id = "orca-desktop-switch";
+    tab.id = "orca-web-client-switch";
     // Bottom centre: Orca Web's status bar has no controls there. At the top centre the tab covered the
     // top edge of Orca's tab-strip "+" button.
     tab.textContent = "Switch server";

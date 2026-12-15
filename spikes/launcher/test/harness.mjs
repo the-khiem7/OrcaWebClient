@@ -6,7 +6,7 @@ import path from "node:path";
 import { Cdp, waitForPage, sleep, listTargets } from "./cdp.mjs";
 import { HOSTS } from "./sim-server.mjs";
 
-export const IDENTIFIER = "dev.orcadesktop.launcherspike";
+export const IDENTIFIER = "dev.orcawebclient.launcherspike";
 export const DEBUG_PORT = 9333;
 
 // The WebView2 profile lives in %APPDATA%\<app name>\EBWebView; Pake's own files in %APPDATA% and %LOCALAPPDATA%\<identifier>.

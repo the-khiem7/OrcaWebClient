@@ -8,7 +8,7 @@ Set-Location $PSScriptRoot
 if (-not (Test-Path node_modules\pake-cli)) { pnpm install --frozen-lockfile }
 # The pnpm path of pake-cli plus Cargo's nested folders exceeds Windows MAX_PATH (260), which fails the link step with LNK1104.
 # A short target directory avoids it.
-$target = Join-Path $env:LOCALAPPDATA 'od-launcher-target'
+$target = Join-Path $env:LOCALAPPDATA 'owc-launcher-target'
 $env:CARGO_TARGET_DIR = $target
 $started = Get-Date
 pnpm exec pake ./launcher-dist --config pake.config.json
