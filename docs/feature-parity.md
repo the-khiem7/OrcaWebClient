@@ -1,6 +1,6 @@
-# Orca Desktop: feature-parity inventory
+# Orca Web Client: feature-parity inventory
 
-Orca Desktop is a Windows x64 shell (Pake 3.22.x, Tauri 2, WebView2) around the Orca Web client. The shell is only useful if everything that works in Orca Web in Edge or Chrome also works inside the shell window. This document lists what Orca Web does, which browser capability each feature needs, and how to check each one in a Pake WebView2 window.
+Orca Web Client is a Windows x64 shell (Pake 3.22.x, Tauri 2, WebView2) around the Orca Web client. The shell is only useful if everything that works in Orca Web in Edge or Chrome also works inside the shell window. This document lists what Orca Web does, which browser capability each feature needs, and how to check each one in a Pake WebView2 window.
 
 ## 1. What Orca Web is, from the client's point of view
 
