@@ -1,0 +1,11 @@
+{
+  "name": "orca-desktop-launcher-spike",
+  "private": true,
+  "version": "0.0.0",
+  "devDependencies": {
+    "pake-cli": "^3.22.0"
+  },
+  "scripts": {
+    "test": "node --test test/parse.test.mjs"
+  }
+}

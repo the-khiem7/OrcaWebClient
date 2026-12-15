@@ -26,3 +26,6 @@ Desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# Launcher spike build output
+/spikes/launcher/out/

@@ -1,0 +1,40 @@
+// Browser primitives on the real Orca origin reached through the launcher (no Orca feature code is called).
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { Cdp, waitForPage, sleep } from "./cdp.mjs";
+const t = await waitForPage(9333);
+const c = await new Cdp(t.webSocketDebuggerUrl).open();
+await c.send("Runtime.enable");
+const race = (expr, ms = 6000) => `Promise.race([${expr}, new Promise(r=>setTimeout(()=>r('TIMEOUT ${ms}ms'),${ms}))])`;
+const out = {};
+out.origin = await c.eval(`location.protocol + '//<your-orca>'`);
+out.secure = await c.eval(`isSecureContext`);
+out.ed25519 = await c.eval(`crypto.subtle.generateKey({name:'Ed25519'},false,['sign','verify']).then(()=>'ok',e=>e.name)`);
+out.wsOpen = await c.eval(race(`new Promise(r=>{const w=new WebSocket('wss://'+location.host+'/'); w.onopen=()=>{r('open');w.close()}; w.onerror=()=>r('error'); w.onclose=e=>r('closed '+e.code)})`));
+out.clipboardWrite = await c.eval(race(`navigator.clipboard.writeText('od-launcher-clip').then(()=>'ok',e=>e.name)`));
+out.clipboardRead = await c.eval(race(`navigator.clipboard.readText().then(t=>t==='od-launcher-clip'?'ok (same text)':'ok (other text)',e=>e.name)`));
+out.execCommandCopy = await c.eval(`(()=>{const ta=document.createElement('textarea');ta.value='od-launcher-exec';document.body.appendChild(ta);ta.select();const r=document.execCommand('copy');ta.remove();return r})()`);
+out.permissionStates = await c.eval(`Promise.all(['clipboard-read','clipboard-write','microphone'].map(n=>navigator.permissions.query({name:n}).then(s=>n+'='+s.state,()=>n+'=n/a')))`);
+out.mic = await c.eval(race(`navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{s.getTracks().forEach(t=>t.stop());return 'granted'},e=>e.name)`, 8000));
+await c.screenshot(process.env.TEMP + "/od-spike/launcher-orca-perm.png");
+// Upload primitive: a file input filled through CDP, read back in the page.
+out.fileInput = await c.eval(`(()=>{const i=document.createElement('input');i.type='file';i.id='od-file';i.style.display='none';document.body.appendChild(i);return true})()`);
+const tmp = path.join(os.tmpdir(), "od-launcher-upload.txt"); fs.writeFileSync(tmp, "upload-probe\n");
+const { root } = await c.send("DOM.getDocument");
+const { nodeId } = await c.send("DOM.querySelector", { nodeId: root.nodeId, selector: "#od-file" });
+await c.send("DOM.setFileInputFiles", { nodeId, files: [tmp] });
+out.fileRead = await c.eval(`document.getElementById('od-file').files[0].text().then(t=>t.trim())`);
+await c.eval(`document.getElementById('od-file').remove(), true`);
+// Download primitive: blob anchor with a download attribute (Pake's Windows path: native WebView2 download).
+const name = "od-launcher-download-" + Date.now() + ".txt";
+await c.eval(`(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['download-probe'],{type:'text/plain'}));a.download='${name}';document.body.appendChild(a);a.click();a.remove();return true})()`);
+await sleep(4000);
+const dl = path.join(os.homedir(), "Downloads", name);
+out.download = fs.existsSync(dl) ? "saved to %USERPROFILE%\\Downloads (" + fs.readFileSync(dl, "utf8") + ")" : "not found in Downloads";
+if (fs.existsSync(dl)) fs.rmSync(dl);
+fs.rmSync(tmp, { force: true });
+out.windowOpener = await c.eval(`window.opener === null`);
+out.cookiesThirdPartyNote = "n/a: Orca Web uses no cookies on a quick tunnel; see the Access simulation";
+console.log(JSON.stringify(out, null, 1));
+c.close();

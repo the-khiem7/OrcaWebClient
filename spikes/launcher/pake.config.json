@@ -1,0 +1,13 @@
+{
+  "name": "OrcaLauncherSpike",
+  "identifier": "dev.orcadesktop.launcherspike",
+  "width": 1280,
+  "height": 800,
+  "inject": ["./inject/orca-desktop.js"],
+  "disabledWebShortcuts": true,
+  "hideOnClose": false,
+  "keepBinary": true,
+  "iterativeBuild": true,
+  "windowsToolchain": "msvc",
+  "title": "Orca Desktop"
+}

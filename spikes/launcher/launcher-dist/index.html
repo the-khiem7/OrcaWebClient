@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orca Desktop</title>
+<link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+<main>
+  <h1>Orca Desktop</h1>
+  <p class="sub">Connect to an Orca server. Add a server address or paste a pairing link.</p>
+
+  <section id="opening" hidden aria-live="polite">
+    <p><span id="opening-text"></span></p>
+    <button id="opening-cancel" type="button">Cancel</button>
+  </section>
+
+  <section id="add">
+    <label for="input">Server address or pairing link</label>
+    <input id="input" type="text" autocomplete="off" spellcheck="false"
+           placeholder="https://your-orca.example.com or a pairing link">
+    <div class="row">
+      <button id="add-connect" type="button" class="primary">Add and connect</button>
+      <button id="add-only" type="button">Add only</button>
+    </div>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="servers">
+    <h2>Servers</h2>
+    <p id="empty" class="muted" hidden>No servers yet.</p>
+    <ul id="list"></ul>
+  </section>
+
+  <section class="options">
+    <label><input id="auto-open" type="checkbox"> Open the last used server when the app starts</label>
+    <p class="muted">Inside a server, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> to return here.
+      <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> hides or shows the small switch tab.</p>
+  </section>
+</main>
+<script src="parse.js"></script>
+<script src="launcher.js"></script>
+</body>
+</html>
