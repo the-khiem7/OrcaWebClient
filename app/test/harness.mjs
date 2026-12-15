@@ -6,14 +6,14 @@ import path from "node:path";
 import { Cdp, waitForPage, sleep, listTargets } from "./cdp.mjs";
 import { HOSTS } from "./sim-server.mjs";
 
-export const IDENTIFIER = "vn.id.duykhiem.orcadesktop";
+export const IDENTIFIER = "vn.id.duykhiem.orca.webclient";
 export const DEBUG_PORT = 9333;
 
 // The WebView2 profile lives in %APPDATA%\<app name>\EBWebView; Pake's own files in %APPDATA% and %LOCALAPPDATA%\<identifier>.
-export const APP_NAME = "Orca Desktop";
+export const APP_NAME = "Orca Web Client";
 export function wipeProfile() {
   // Deletes the app's WebView2 profile, which holds every pairing. Tests only, never on a profile you use.
-  if (process.env.OD_ALLOW_WIPE !== "1") throw new Error("Set OD_ALLOW_WIPE=1 to let the test delete the app profile (%APPDATA%\\Orca Desktop)");
+  if (process.env.OWC_ALLOW_WIPE !== "1") throw new Error("Set OWC_ALLOW_WIPE=1 to let the test delete the app profile (%APPDATA%\\Orca Web Client)");
   if (process.env.APPDATA) fs.rmSync(path.join(process.env.APPDATA, APP_NAME), { recursive: true, force: true });
   for (const base of [process.env.APPDATA, process.env.LOCALAPPDATA]) {
     if (!base) continue;
@@ -65,19 +65,19 @@ export { sleep, listTargets, Cdp };
 
 
 
-// The exe under test: --exe <path>, or OD_EXE, or ../dist/Orca Desktop.exe relative to the app folder.
+// The exe under test: --exe <path>, or OWC_EXE, or ../dist/Orca Web Client.exe relative to the app folder.
 export function exePath() {
   const i = process.argv.indexOf("--exe");
-  const p = i > 0 ? process.argv[i + 1] : process.env.OD_EXE || path.resolve(import.meta.dirname, "..", "..", "dist", "Orca Desktop.exe");
+  const p = i > 0 ? process.argv[i + 1] : process.env.OWC_EXE || path.resolve(import.meta.dirname, "..", "..", "dist", "Orca Web Client.exe");
   if (!fs.existsSync(p)) throw new Error("exe not found: " + p);
   return p;
 }
-export const EXE_NAME = "Orca Desktop.exe";
-// A server URL passed as --url <https://host> or OD_URL. Never hard-coded.
+export const EXE_NAME = "Orca Web Client.exe";
+// A server URL passed as --url <https://host> or OWC_URL. Never hard-coded.
 export function serverUrl() {
   const i = process.argv.indexOf("--url");
-  const u = i > 0 ? process.argv[i + 1] : process.env.OD_URL;
-  if (!u) throw new Error("pass --url https://<your-orca>.example.com or set OD_URL");
+  const u = i > 0 ? process.argv[i + 1] : process.env.OWC_URL;
+  if (!u) throw new Error("pass --url https://<your-orca>.example.com or set OWC_URL");
   return u.replace(/\/+$/, "");
 }
 

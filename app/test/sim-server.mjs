@@ -15,7 +15,7 @@ export const PORT = 7443;
 export const HOSTS = ["orca-sim.example.test", "orca-sim2.example.test", "myteam.cloudflareaccess.com", "accounts.google.com", "docs.example.org"];
 
 function cert() {
-  const dir = path.join(process.env.TEMP || os.tmpdir(), "od-launcher-sim");
+  const dir = path.join(process.env.TEMP || os.tmpdir(), "owc-launcher-sim");
   fs.mkdirSync(dir, { recursive: true });
   const key = path.join(dir, "key.pem"), crt = path.join(dir, "crt.pem");
   if (!fs.existsSync(key)) {
@@ -69,7 +69,7 @@ export function startSim({ access = false } = {}) {
       log.uploads.push(n);
       return send(200, "text/plain", String(n));
     }
-    if (url.pathname === "/frame") return send(200, "text/html", page("frame", `<a id=fx href="https://docs.example.org:${PORT}/">external from frame</a><script>document.documentElement.dataset.frameInject=document.documentElement.dataset.orcaDesktop||'none'</script>`));
+    if (url.pathname === "/frame") return send(200, "text/html", page("frame", `<a id=fx href="https://docs.example.org:${PORT}/">external from frame</a><script>document.documentElement.dataset.frameInject=document.documentElement.dataset.orcaWebClient||'none'</script>`));
     return send(200, "text/html", page("Orca (sim)", `<h1>Orca server (sim)</h1>
       <a id=internal href="/page2">internal link</a>
       <a id=internal-blank target=_blank href="/page2">internal _blank</a>

@@ -1,6 +1,6 @@
 # Real mouse drag (press, move in steps, release) in the app window, for HTML5 drag and drop tests.
 #   .\drag.ps1 -From 120,300 -To 400,300   client-area offsets in physical px
-param([int[]]$From, [int[]]$To, [string]$Proc = 'Orca Desktop', [int]$Steps = 20, [string]$Title = '*')
+param([int[]]$From, [int[]]$To, [string]$Proc = 'Orca Web Client', [int]$Steps = 20, [string]$Title = '*')
 Add-Type -TypeDefinition @"
 using System; using System.Runtime.InteropServices;
 public class D {

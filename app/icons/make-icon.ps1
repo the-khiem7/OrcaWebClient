@@ -1,4 +1,4 @@
-# Draws the Orca Desktop icon (an original drawing, see README.md in this folder) and writes:
+# Draws the Orca Web Client icon (an original drawing, see README.md in this folder) and writes:
 #   icon.ico       app icon, 16..256 px, PNG-compressed entries (Pake wants a 256 px .ico on Windows)
 #   tray.ico       system tray icon, 16 and 32 px
 #   toast-icon.png 256 px PNG used by the notification identity (IconUri)

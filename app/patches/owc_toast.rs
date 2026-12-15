@@ -1,4 +1,4 @@
-// Orca Desktop patch for Pake 3.22.0 (applied by app/build.ps1, see app/patches/README.md).
+// Orca Web Client patch for Pake 3.22.0 (applied by app/build.ps1, see app/patches/README.md).
 // Windows shows a toast only for an AppUserModelID that is registered. A portable exe has no installer or Start
 // menu shortcut to register it, so the app registers its own identifier for the current user at every start:
 //   HKCU\Software\Classes\AppUserModelId\<identifier>   DisplayName (REG_SZ), IconUri (REG_SZ)
@@ -13,7 +13,7 @@ use windows_sys::Win32::System::Registry::{
     REG_OPTION_NON_VOLATILE, REG_SZ,
 };
 
-static TOAST_ICON: &[u8] = include_bytes!("../png/od-toast.png");
+static TOAST_ICON: &[u8] = include_bytes!("../png/owc-toast.png");
 
 fn wide(text: &str) -> Vec<u16> {
     text.encode_utf16().chain(std::iter::once(0)).collect()
@@ -55,7 +55,7 @@ pub fn register_toast_identity(identifier: &str, display_name: &str) {
         )
     };
     if status != ERROR_SUCCESS {
-        eprintln!("[OrcaDesktop] Could not register the toast identity: error {status}");
+        eprintln!("[OrcaWebClient] Could not register the toast identity: error {status}");
         return;
     }
     set_string(key, "DisplayName", display_name);

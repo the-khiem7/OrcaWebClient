@@ -1,4 +1,4 @@
-// Orca Desktop: give terminal and editor keys back to the page.
+// Orca Web Client: give terminal and editor keys back to the page.
 //
 // Pake's event.js registers a capture-phase clipboard handler on document for
 // Ctrl+C/X/V/A whenever the focused element is editable. xterm's hidden
@@ -19,5 +19,5 @@
     const fn = window[name];
     if (typeof fn === "function") document.removeEventListener(type, fn, true);
   }
-  window.__odClipboardFix = true;
+  window.__owcClipboardFix = true;
 })();

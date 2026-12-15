@@ -1,4 +1,4 @@
-// Orca Desktop: key handling on top of --disabled-web-shortcuts. Native calls go through the bridge (no IPC on remote pages).
+// Orca Web Client: key handling on top of --disabled-web-shortcuts. Native calls go through the bridge (no IPC on remote pages).
 //  - plain F11: native window fullscreen (Ctrl+Shift+F11 stays with Orca);
 //  - Ctrl+= / Ctrl+- / Ctrl+0 (and numpad): native WebView zoom when the page did not take the key; the level is kept
 //    per server in localStorage "htmlZoom" and applied again on every page load;
@@ -6,9 +6,9 @@
 //    print dialog for them; Edge opens print preview and an InPrivate window).
 (function () {
   "use strict";
-  var B = window.__odBridge;
-  if (!B || window.__odKeys) return;
-  window.__odKeys = true;
+  var B = window.__owcBridge;
+  if (!B || window.__owcKeys) return;
+  window.__owcKeys = true;
   document.addEventListener("keydown", function (e) {
     if (!e.isTrusted || e.repeat || e.key !== "F11" || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
     e.preventDefault();

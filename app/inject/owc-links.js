@@ -1,16 +1,16 @@
-// Orca Desktop: link routing for a launcher build.
+// Orca Web Client: link routing for a launcher build.
 // Remote pages have no Tauri IPC, so Pake's own "open in the default browser" call is denied by the ACL and
 // every link it classifies as external does nothing. This script decides first (window capture phase runs before
-// Pake's document handlers) and sends external links to the bridge. Rule: od-rule.js.
+// Pake's document handlers) and sends external links to the bridge. Rule: owc-rule.js.
 //  - plain click on an in-app link on another origin (Access login, IdP, approved host): followed in place;
 //  - other http(s) links, Ctrl+click and middle click, mailto: and tel:: default browser;
 //  - window.open: external http(s) -> browser; blank window.open() (xterm terminal links) -> stand-in whose
 //    location.href goes through the same rule; blob: -> a sized in-app popup (PDF "open").
 (function () {
   "use strict";
-  var R = window.__odRule, B = window.__odBridge;
-  if (!R || !B || window.__odLinks) return;
-  window.__odLinks = true;
+  var R = window.__owcRule, B = window.__owcBridge;
+  if (!R || !B || window.__owcLinks) return;
+  window.__owcLinks = true;
   var ruleRe = new RegExp(R.buildRuleSource(location.host, location.protocol, window.name));
   if (window.pakeConfig) {
     // Read per call by frame_links.js and the mailto/tel handler.

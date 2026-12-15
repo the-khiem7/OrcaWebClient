@@ -1,6 +1,6 @@
 # List the top-level windows of the app process (class, title, visible) - shows the tray icon window and dialogs.
-#   .\windows.ps1 [-Proc 'Orca Desktop']
-param([string]$Proc = 'Orca Desktop')
+#   .\windows.ps1 [-Proc 'Orca Web Client']
+param([string]$Proc = 'Orca Web Client')
 Add-Type -TypeDefinition @'
 using System;using System.Text;using System.Collections.Generic;using System.Runtime.InteropServices;
 public class TW{public delegate bool P(IntPtr h,IntPtr l);

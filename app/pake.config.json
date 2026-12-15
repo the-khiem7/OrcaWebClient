@@ -1,7 +1,7 @@
 {
-  "name": "Orca Desktop",
-  "identifier": "vn.id.duykhiem.orcadesktop",
-  "title": "Orca Desktop",
+  "name": "Orca Web Client",
+  "identifier": "vn.id.duykhiem.orca.webclient",
+  "title": "Orca Web Client",
   "icon": "./icons/icon.ico",
   "systemTrayIcon": "./icons/tray.ico",
   "width": 1280,
@@ -16,13 +16,13 @@
   "windowsToolchain": "msvc",
   "targets": "x64",
   "inject": [
-    "./inject/od-rule.js",
-    "./inject/od-bridge.js",
-    "./inject/od-links.js",
-    "./inject/od-switch.js",
-    "./inject/od-keys.js",
-    "./inject/od-clipboard.js",
-    "./inject/od-notify.js",
-    "./inject/od-theme.js"
+    "./inject/owc-rule.js",
+    "./inject/owc-bridge.js",
+    "./inject/owc-links.js",
+    "./inject/owc-switch.js",
+    "./inject/owc-keys.js",
+    "./inject/owc-clipboard.js",
+    "./inject/owc-notify.js",
+    "./inject/owc-theme.js"
   ]
 }

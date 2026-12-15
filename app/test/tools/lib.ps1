@@ -1,6 +1,6 @@
 # Helpers dot-sourced by the manual test steps: . .\tests\lib.ps1
 $script:Root = $PSScriptRoot
-$script:Tmp = Join-Path $env:TEMP 'od-desktop'
+$script:Tmp = Join-Path $env:TEMP 'owc-web-client'
 function Cdp { node (Join-Path $script:Root 'cdp-cli.mjs') @args }
 function Keys { & (Join-Path $script:Root 'sendkeys.ps1') -Keys $args }
 function Klear { Cdp eval 'window.__kl.length=0' | Out-Null }

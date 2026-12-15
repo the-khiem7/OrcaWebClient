@@ -1,12 +1,12 @@
-// Orca Desktop: "Switch server". Ctrl+Alt+Shift+S, or a small tab at the bottom centre, returns to the launcher.
-// Ctrl+Alt+Shift+H hides or shows the tab (kept per server in localStorage "orca.desktop.switchTab.hidden").
+// Orca Web Client: "Switch server". Ctrl+Alt+Shift+S, or a small tab at the bottom centre, returns to the launcher.
+// Ctrl+Alt+Shift+H hides or shows the tab (kept per server in localStorage "orca.webclient.switchTab.hidden").
 (function () {
   "use strict";
-  var R = window.__odRule;
-  if (!R || window.top !== window || !R.isRemotePage(location.protocol, location.hostname, location.origin) || window.__odSwitch) return;
-  window.__odSwitch = true;
-  document.documentElement.setAttribute("data-orca-desktop", "1");
-  var HIDE_KEY = "orca.desktop.switchTab.hidden", tab = null;
+  var R = window.__owcRule;
+  if (!R || window.top !== window || !R.isRemotePage(location.protocol, location.hostname, location.origin) || window.__owcSwitch) return;
+  window.__owcSwitch = true;
+  document.documentElement.setAttribute("data-orca-web-client", "1");
+  var HIDE_KEY = "orca.webclient.switchTab.hidden", tab = null;
   function go() { location.replace(R.LAUNCHER_ORIGIN + "/index.html#switch"); }
   function hidden() { try { return localStorage.getItem(HIDE_KEY) === "1"; } catch (e) { return false; } }
   function setHidden(v) {
@@ -16,7 +16,7 @@
   function mount() {
     if (tab || !document.body) return;
     tab = document.createElement("button");
-    tab.type = "button"; tab.id = "orca-desktop-switch"; tab.textContent = "Switch server";
+    tab.type = "button"; tab.id = "orca-web-client-switch"; tab.textContent = "Switch server";
     tab.title = "Switch server (Ctrl+Alt+Shift+S). Hide: Ctrl+Alt+Shift+H";
     // Bottom centre: Orca Web's status bar has no controls there (the top centre covered the tab strip's "+" button).
     tab.style.cssText = ["position:fixed", "bottom:0", "left:50%", "transform:translate(-50%,70%)", "z-index:2147483647",

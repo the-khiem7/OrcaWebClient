@@ -6,7 +6,7 @@
  *   notify {title, body, tag}    native Windows toast (Pake send_notification)
  *   fullscreen-toggle            native window fullscreen on/off
  *   set-zoom {percent}           native WebView zoom, 30..200
- * Replies {type:"orca-desktop:result", id, ok, error?} carry no data from the host.
+ * Replies {type:"orca-web-client:result", id, ok, error?} carry no data from the host.
  */
 (function () {
   "use strict";
@@ -45,7 +45,7 @@
       return invoke("plugin:opener|open_url", { url: u.href });
     }
     if (op === "notify") {
-      var id = "od-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+      var id = "owc-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
       return invoke("send_notification", { params: { id: id, title: str(a.title, 120) || "Orca", body: str(a.body, 300), icon: "", silent: false } });
     }
     if (op === "fullscreen-toggle") {
@@ -62,9 +62,9 @@
   window.addEventListener("message", function (e) {
     if (e.source !== window.parent) return;
     var d = e.data;
-    if (!d || d.type !== "orca-desktop:call" || typeof d.op !== "string") return;
+    if (!d || d.type !== "orca-web-client:call" || typeof d.op !== "string") return;
     var id = d.id;
-    function reply(ok, error) { window.parent.postMessage({ type: "orca-desktop:result", id: id, ok: ok, error: error }, "*"); }
+    function reply(ok, error) { window.parent.postMessage({ type: "orca-web-client:result", id: id, ok: ok, error: error }, "*"); }
     if (!allowed(d.op)) { reply(false, "rejected"); return; }
     var p;
     try { p = run(d.op, d.args || {}); } catch (x) { reply(false, "invalid"); return; }

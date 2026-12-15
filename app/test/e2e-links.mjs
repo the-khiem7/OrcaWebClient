@@ -2,13 +2,13 @@
 import { exePath, launch, killApp, wipeProfile, sleep, waitFor } from "./harness.mjs";
 import { startSim, PORT } from "./sim-server.mjs";
 const sim = await startSim({ access: false });
-killApp("Orca Desktop.exe"); wipeProfile();
+killApp("Orca Web Client.exe"); wipeProfile();
 let { child, cdp } = await launch(exePath());
 await waitFor(cdp, "!!document.getElementById('input')");
 await cdp.eval(`document.getElementById('input').value='https://orca-sim.example.test:${PORT}'; document.getElementById('add-connect').click(); true`);
 await waitFor(cdp, `location.host==='orca-sim.example.test:${PORT}' && !!window.__t`);
 await sleep(600);
-await cdp.eval(`window.__msgs=[]; window.addEventListener('message',e=>{ if(e.data&&e.data.type==='orca-desktop:result') window.__msgs.push({ok:e.data.ok,err:e.data.error}) }); true`);
+await cdp.eval(`window.__msgs=[]; window.addEventListener('message',e=>{ if(e.data&&e.data.type==='orca-web-client:result') window.__msgs.push({ok:e.data.ok,err:e.data.error}) }); true`);
 const results = {};
 async function clickAnchor(id) {
   await cdp.eval(`window.__msgs.length=0; true`);
@@ -18,7 +18,7 @@ async function clickAnchor(id) {
   const after = await cdp.eval(`location.href`).catch(() => "(navigated)");
   const msgs = await cdp.eval(`window.__msgs.slice()`).catch(() => []);
   results[id] = { navigatedInApp: after !== before, to: after !== before ? after : undefined, openedInBrowser: msgs.length ? msgs[0] : false };
-  if (after !== before) { await cdp.eval(`history.back()`); await sleep(1500); await waitFor(cdp, `!!window.__t`); await cdp.eval(`window.__msgs=[]; window.addEventListener('message',e=>{ if(e.data&&e.data.type==='orca-desktop:result') window.__msgs.push({ok:e.data.ok,err:e.data.error}) }); true`); }
+  if (after !== before) { await cdp.eval(`history.back()`); await sleep(1500); await waitFor(cdp, `!!window.__t`); await cdp.eval(`window.__msgs=[]; window.addEventListener('message',e=>{ if(e.data&&e.data.type==='orca-web-client:result') window.__msgs.push({ok:e.data.ok,err:e.data.error}) }); true`); }
 }
 for (const id of ["internal", "internal-blank", "external", "external-blank", "github", "team"]) await clickAnchor(id);
 // window.open

@@ -1,8 +1,8 @@
 {
-  "name": "orca-desktop",
+  "name": "orca-web-client",
   "private": true,
   "version": "0.1.0",
-  "description": "Orca Desktop: a Pake shell for Orca Web published through a Cloudflare Tunnel",
+  "description": "Orca Web Client: a Pake shell for Orca Web published through a Cloudflare Tunnel",
   "devDependencies": {
     "pake-cli": "3.22.0"
   },

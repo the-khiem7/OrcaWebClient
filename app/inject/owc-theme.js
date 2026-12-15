@@ -1,4 +1,4 @@
-// Orca Desktop: stop the light/dark flip loop between Pake and Orca's "system" theme.
+// Orca Web Client: stop the light/dark flip loop between Pake and Orca's "system" theme.
 //
 // Pake's theme_refresh.js watches <html class> for "dark"/"light" and pins the
 // native window theme to it (update_theme_mode). Orca Web on the "system"
@@ -15,5 +15,5 @@
   window.__PAKE_NATIVE__?.core
     ?.invoke("update_theme_mode", { mode: "system" })
     .catch(() => {});
-  window.__odTheme = true;
+  window.__owcTheme = true;
 })();

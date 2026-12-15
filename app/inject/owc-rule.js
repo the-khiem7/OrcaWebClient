@@ -1,5 +1,5 @@
-/* Orca Desktop: the link rule, as a pure function so it can be unit tested.
- * In the app it is exposed as window.__odRule; in Node it is module.exports.
+/* Orca Web Client: the link rule, as a pure function so it can be unit tested.
+ * In the app it is exposed as window.__owcRule; in Node it is module.exports.
  * A URL stays in the app when it is https (or http on a loopback page) and its host is one of:
  * the current host, the host the launcher approved, *.cloudflareaccess.com, a few identity providers,
  * or github.com under its sign-in paths. Everything else goes to the default browser.
@@ -7,11 +7,11 @@
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
-  else root.__odRule = api;
+  else root.__owcRule = api;
 })(typeof window !== "undefined" ? window : this, function () {
   "use strict";
   var LAUNCHER_ORIGIN = "http://tauri.localhost";
-  var NAME_PREFIX = "orca-desktop:";
+  var NAME_PREFIX = "orca-web-client:";
   var FIXED_HOSTS = [
     "[a-z0-9-]+\\.cloudflareaccess\\.com",
     "accounts\\.google\\.com",
@@ -26,7 +26,7 @@
 
   function esc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
-  // window.name written by the launcher right before it navigates: "orca-desktop:<origin>".
+  // window.name written by the launcher right before it navigates: "orca-web-client:<origin>".
   function approvedHost(windowName) {
     try {
       if (typeof windowName === "string" && windowName.indexOf(NAME_PREFIX) === 0) {

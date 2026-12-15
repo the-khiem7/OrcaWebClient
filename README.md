@@ -1,6 +1,6 @@
-# Orca Desktop
+# Orca Web Client
 
-Orca Desktop is a Windows app that shows [Orca Web](https://github.com/stablyai/orca) in its own window. You run an Orca runtime on a machine you control, publish its web client through a Cloudflare Tunnel, and open that address in Orca Desktop. The app adds a tray icon, native notifications and a server list. Everything else is Orca Web itself.
+Orca Web Client is a Windows app that shows [Orca Web](https://github.com/stablyai/orca) in its own window. You run an Orca runtime on a machine you control, publish its web client through a Cloudflare Tunnel, and open that address in Orca Web Client. The app adds a tray icon, native notifications and a server list. Everything else is Orca Web itself.
 
 One download works for any tunnel address. You do not rebuild the app when your address changes.
 
@@ -10,7 +10,7 @@ One download works for any tunnel address. You do not rebuild the app when your 
 - The Microsoft Edge WebView2 Runtime. It ships with Windows 11 and current Windows 10 updates. If the app does not start, install the Evergreen runtime from Microsoft.
 - An Orca runtime reachable over HTTPS (see the next section).
 
-There is no installer. `Orca Desktop.exe` runs from any folder.
+There is no installer. `Orca Web Client.exe` runs from any folder.
 
 ## Publish Orca Web through a Cloudflare Tunnel
 
@@ -28,11 +28,11 @@ The address must be `https://` (the app also accepts `http://localhost:<port>` f
 
 ## First run
 
-1. Start `Orca Desktop.exe`. The launcher page opens.
+1. Start `Orca Web Client.exe`. The launcher page opens.
 2. Paste the server address (`https://<your-orca>.example.com`) or the whole pairing link into the field and choose **Add and connect**. A pasted pairing link is used once to pair and is not stored by the launcher.
 3. Orca Web loads in the window and pairs. From then on the app opens this server by itself when it starts. A 1.2 second countdown is shown first. Press **Escape**, Shift, Ctrl or Alt (or click **Cancel**) to stay on the launcher.
 
-Pairing is stored by Orca Web in the app's WebView2 profile (`%APPDATA%\Orca Desktop`), per server address, as it is in a browser. Deleting that folder removes all pairings.
+Pairing is stored by Orca Web in the app's WebView2 profile (`%APPDATA%\Orca Web Client`), per server address, as it is in a browser. Deleting that folder removes all pairings.
 
 ## Switching servers
 
@@ -55,18 +55,18 @@ Choose **Allow**. A **Block** answer can only be undone by deleting the profile 
 
 ## Notifications
 
-When Orca Web reports that an agent finished or a terminal needs attention, the app shows a Windows notification titled "Orca Desktop". Orca's own notification settings (enabled, agent finished, terminal bell, suppress when focused) apply.
+When Orca Web reports that an agent finished or a terminal needs attention, the app shows a Windows notification titled "Orca Web Client". Orca's own notification settings (enabled, agent finished, terminal bell, suppress when focused) apply.
 
 To show notifications from a portable exe, the app registers its name and icon for the current user at every start:
 
-- registry key `HKCU\Software\Classes\AppUserModelId\vn.id.duykhiem.orcadesktop` (values `DisplayName` and `IconUri`),
-- the icon file `%LOCALAPPDATA%\vn.id.duykhiem.orcadesktop\toast-icon.png`.
+- registry key `HKCU\Software\Classes\AppUserModelId\vn.id.duykhiem.orca.webclient` (values `DisplayName` and `IconUri`),
+- the icon file `%LOCALAPPDATA%\vn.id.duykhiem.orca.webclient\toast-icon.png`.
 
 No administrator rights are needed. To remove both:
 
 ```powershell
-Remove-Item 'HKCU:\Software\Classes\AppUserModelId\vn.id.duykhiem.orcadesktop' -Recurse
-Remove-Item "$env:LOCALAPPDATA\vn.id.duykhiem.orcadesktop" -Recurse
+Remove-Item 'HKCU:\Software\Classes\AppUserModelId\vn.id.duykhiem.orca.webclient' -Recurse
+Remove-Item "$env:LOCALAPPDATA\vn.id.duykhiem.orca.webclient" -Recurse
 ```
 
 ## Window, tray and keyboard
@@ -94,14 +94,14 @@ cd app
 pwsh -File build.ps1
 ```
 
-The script installs the pinned `pake-cli` (see `app/package.json`), applies the small toast patch to Pake's template (`app/patches/README.md`), builds with a short `CARGO_TARGET_DIR` (`%LOCALAPPDATA%\od-target`, because the pnpm path is too long for the linker otherwise), and copies `Orca Desktop.exe` to `dist/`, printing its size and SHA-256. A first build takes 10 to 15 minutes. Pake also tries to build an MSI; it is not used and a failure of that step is harmless.
+The script installs the pinned `pake-cli` (see `app/package.json`), applies the small toast patch to Pake's template (`app/patches/README.md`), builds with a short `CARGO_TARGET_DIR` (`%LOCALAPPDATA%\owc-target`, because the pnpm path is too long for the linker otherwise), and copies `Orca Web Client.exe` to `dist/`, printing its size and SHA-256. A first build takes 10 to 15 minutes. Pake also tries to build an MSI; it is not used and a failure of that step is harmless.
 
 Tests:
 
 ```powershell
 cd app
 pnpm test                                   # input parser and link rule unit tests
-$env:OD_ALLOW_WIPE = 1                      # the e2e scripts delete the app profile
+$env:OWC_ALLOW_WIPE = 1                      # the e2e scripts delete the app profile
 node test/e2e-server.mjs --url https://<your-orca>.example.com   # smoke test against a server
 node test/e2e-switch.mjs                    # launcher: restart restore, switch, isolation (local simulation; needs openssl, or set OPENSSL)
 ```

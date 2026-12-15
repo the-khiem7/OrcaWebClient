@@ -1,15 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-const R = createRequire(import.meta.url)("../inject/od-rule.js");
+const R = createRequire(import.meta.url)("../inject/owc-rule.js");
 
 const rule = (host, name = "", proto = "https:") => new RegExp(R.buildRuleSource(host, proto, name));
 const HOST = "orca.example.com";
 
 test("approvedHost reads the launcher marker", () => {
-  assert.equal(R.approvedHost("orca-desktop:https://a.example.com:7443"), "a.example.com:7443");
+  assert.equal(R.approvedHost("orca-web-client:https://a.example.com:7443"), "a.example.com:7443");
   assert.equal(R.approvedHost("something else"), null);
-  assert.equal(R.approvedHost("orca-desktop:not a url"), null);
+  assert.equal(R.approvedHost("orca-web-client:not a url"), null);
   assert.equal(R.approvedHost(undefined), null);
 });
 
@@ -22,10 +22,10 @@ test("isRemotePage: https and loopback http only, never the launcher", () => {
 });
 
 test("current host and approved host stay in the app", () => {
-  const re = rule(HOST, "orca-desktop:https://orca.example.com");
+  const re = rule(HOST, "orca-web-client:https://orca.example.com");
   assert.ok(re.test("https://orca.example.com/web-index.html"));
   assert.ok(re.test("https://orca.example.com:8443/x"));
-  const re2 = rule("team.cloudflareaccess.com", "orca-desktop:https://orca.example.com");
+  const re2 = rule("team.cloudflareaccess.com", "orca-web-client:https://orca.example.com");
   assert.ok(re2.test("https://orca.example.com/cdn-cgi/access/authorized"));
 });
 
