@@ -4,43 +4,34 @@ pack: "orca-desktop"
 document: "introduction"
 status: "active"
 updated: "2026-12-15"
-code_ref: "ae3162c"
+code_ref: "14a9fae"
 ---
 
 # Orca Desktop: introduction
 
 ## Scope
 
-Orca Desktop is a Windows x64 desktop app that wraps the Orca Web client in its own window. It is built with Pake (tw93/Pake, latest 3.22.x, which runs on Tauri 2 and WebView2).
+Orca Desktop is a Windows x64 desktop app that wraps the Orca Web client in its own window. It is built with Pake (tw93/Pake, pinned to 3.22.0, which runs on Tauri 2 and WebView2; OD-D16).
 
 Each user runs their own Orca runtime and publishes its web client through a Cloudflare Tunnel at their own hostname, written in docs as `https://<your-orca>.example.com`. The app is a shell around that URL. It adds no features to Orca Web other than the native extras listed under Target.
 
 ## Current truth
 
-- Implemented: nothing. The repository holds ignore rules (`.gitignore`), the parity inventory (`docs/feature-parity.md`) and this pack. No app code, launcher, Pake config or build script exists.
-- Verified: nothing has been run. Pake, WebView2 behaviour, the Access flow and every parity row are untested. The inventory is a static analysis of one Orca Web build (see its section 7, Unknowns).
-- Decided: the items in `orca-desktop.hallucination.md` under Closed decisions (OD-D1 to OD-D9).
-- Undecided: the multi-server approach and several flag choices, tracked as open questions OD-Q1 to OD-Q5 in `orca-desktop.hallucination.md`.
-
+- Implemented: the app in `app/` (launcher and bridge, injected scripts, Pake config, toast patch, icon, build script, tests), the end-user guide `README.md`, the two spikes in `spikes/` with their reports in `docs/spikes/`, the parity inventory `docs/feature-parity.md` and the parity result `docs/parity-checklist.md`. Code layout: `orca-desktop.sourcecode.md`.
+- Verified: `app/build.ps1` builds `dist/Orca Desktop.exe` (portable, 8,465,408 bytes). The built exe was run against two throwaway runtimes behind temporary quick tunnels: 37 rows pass, 12 pass with an app fix, 0 fail, 4 untestable on a throwaway runtime (FP-34, FP-38, FP-39, FP-49). Toasts show from the portable exe. Cloudflare Access was exercised only against a local simulation (OD-D9).
+- Decided: OD-D1 to OD-D20 in `orca-desktop.hallucination.md`. No question is open.
+- Not done: final acceptance on a real user tunnel (OD-P8).
 ## Target
 
 - Full feature parity with Orca Web running in Edge or Chrome. If a feature is missing, users have no reason to use the app instead of the browser. The 53 rows FP-01 to FP-53 in `docs/feature-parity.md` are the acceptance checklist. That file also holds the shortcut collisions (its section 3), the outbound navigation targets (section 4), the Pake configuration implied by the matrix (section 5), the features stubbed in the web client that are not part of parity (section 6), and the unknowns (section 7). This pack refers to it and does not copy it.
 - One build works for any Orca tunnel URL. The URL changes over time and differs per user, so a rebuild per URL is not acceptable as the main path.
 - Tunnels protected by Cloudflare Access (OAuth or identity-provider login, email one-time PIN) work. `*.cloudflareaccess.com` and identity-provider pages stay inside the app, and the `CF_Authorization` cookie persists across restarts. No Access-protected test tunnel is available, so this is designed from Cloudflare documentation and stays marked as not verified against a live Access application until one is available.
-- Native extras beyond browser parity: a system tray icon with hide-on-close, and native Windows notifications when an agent finishes or needs attention. Orca Web has no Notification API usage today, so the notification mechanism needs a spike (OD-Q3).
+- Native extras beyond browser parity: a system tray icon with hide-on-close, and native Windows notifications when an agent finishes or needs attention. Orca Web has no Notification API usage; the app hooks Orca Web's own notification dispatch instead (OD-D12).
 - Out of scope: a global activation shortcut, multiple windows, an `orca://` protocol handler, an installer, any platform other than Windows x64.
 
-## Candidate approaches for "one build, any URL"
+## Chosen approach
 
-| Approach | Idea | Role |
-|---|---|---|
-| A | One build per URL (`pake <url>`) | Fallback only. Every URL change needs a rebuild with Rust and MSVC. |
-| B | A local launcher page packaged in the app. The user pastes a tunnel URL or a full pairing link. The app keeps a server list, reopens the last-used server on start, and an injected script (`--inject`) offers "Switch server" to return to the launcher. | Preferred. Spike first (Phase 3). |
-| C | Fixed origin, switch runtimes by pairing code only | Risk of client and runtime version skew. The client holds one environment. |
-| D | Fork Pake's Rust template (native menu and config file) | Full control, heavy maintenance. Only if B cannot meet parity. |
-
-The choice is open: OD-Q1 in `orca-desktop.hallucination.md`. Open questions under approach B: whether `--inject` runs on the remote origin after a cross-origin navigation from a local page; whether microphone, clipboard, WebSocket, downloads and storage behave as in the browser; how the internal-versus-external link flags (`--internal-url-regex`, `--safe-domain`, `--force-internal-navigation`) cover arbitrary user hosts (OD-Q2).
-
+One build serves any tunnel URL through a packaged launcher page and injected scripts (approach B, OD-D10). The alternatives A, C and D and why they lost are recorded in OD-D10. Link routing is decided at runtime by the inject (OD-D11); native calls from remote pages go through a launcher-origin bridge frame because a local build grants remote pages no IPC.
 ## Constraints
 
 - Platform: Windows x64 with WebView2 Runtime. Deliverable: a portable `.exe` from Pake's `--keep-binary` output, no MSI or NSIS installer.
@@ -52,21 +43,11 @@ The choice is open: OD-Q1 in `orca-desktop.hallucination.md`. Open questions und
 - Test material: spikes use a throwaway Orca runtime started with `orca serve` under its own profile (`ORCA_USER_DATA_PATH` pointing to a throwaway folder), exposed through a temporary Cloudflare quick tunnel (`cloudflared tunnel --url`, hostnames under `*.trycloudflare.com`). A real user tunnel and runtime are used only in Phase 8, because pairing a new device to a real runtime is a sensitive action (OD-D8).
 - Records: repo files carry no real tunnel hostname, only `https://<your-orca>.example.com`.
 
-## Risks carried from the inventory
-
-| Risk | Parity rows or section | Checked in |
-|---|---|---|
-| Ed25519 in WebCrypto may be unsupported in the installed WebView2 | FP-04, inventory section 7 item 2 | Phase 2 |
-| Pake's clipboard handler may capture terminal Ctrl+C and Ctrl+V | inventory section 7 item 1 | Phase 2 |
-| Clipboard read permission prompt behaviour | inventory section 7 item 3 | Phase 2 |
-| `window.open` handling without `--new-window` | FP-19, FP-20, inventory section 7 item 5 | Phase 2 |
-| Microphone permission in WebView2 on Windows | inventory section 7 item 3 | Phase 2 |
-| Shortcut collisions between Orca Web and Pake | inventory section 3 | Phase 2, decided OD-D4 |
-| Pake's F11 handler | inventory section 5 | Phase 2 |
-| Access flow unverified against a live Access application | Target | Phase 8 if an Access tunnel exists |
-
 ## Document map
 
 - `orca-desktop.roadmap.md`: phases, gates, risks status and the next action.
-- `orca-desktop.hallucination.md`: open questions and closed decisions with reasons.
+- `orca-desktop.hallucination.md`: closed decisions with reasons, and lessons.
+- `orca-desktop.sourcecode.md`: layout of `app/`, build and test entry points.
+- `README.md` (repository root): the end-user guide (install, first run, switching servers, Access, permissions, notifications, shortcuts, limits, build from source).
+- `docs/parity-checklist.md`: result of every parity row in the built app.
 - `docs/feature-parity.md`: the parity inventory and acceptance checklist, outside the pack.
