@@ -18,7 +18,15 @@
     window.pakeConfig.force_internal_navigation = false;
   }
   var isInternal = function (href) { return ruleRe.test(href); };
-  var openExternal = function (url) { B.call("open-external", { url: url }).catch(function () {}); };
+  // One user action can reach both this click handler and the page's own window.open (the rich Markdown editor opens
+  // links from its mouseup handler), so the same URL within one second is opened once.
+  var lastUrl = "", lastAt = 0;
+  var openExternal = function (url) {
+    var now = Date.now();
+    if (url === lastUrl && now - lastAt < 1000) return;
+    lastUrl = url; lastAt = now;
+    B.call("open-external", { url: url }).catch(function () {});
+  };
 
   function linkOf(e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
@@ -67,3 +75,4 @@
     return pakeOpen.apply(window, arguments);
   };
 })();
+

@@ -115,7 +115,7 @@
       save();
       // window.name survives cross-origin navigation in the same tab; the inject script reads it.
       window.name = "orca-desktop:" + server.origin;
-      window.location.assign(entryUrl(server, oneShot));
+      window.location.replace(entryUrl(server, oneShot)); // replace: the launcher stays out of the history, so Alt+Left never lands on it
     }
   }
 
@@ -127,7 +127,7 @@
     b.addEventListener("click", function () {
       server.lastUsedAt = Date.now(); state.lastId = server.id; save();
       window.name = "orca-desktop:" + server.origin;
-      window.location.assign(entryUrl(server, oneShot));
+      window.location.replace(entryUrl(server, oneShot)); // replace: the launcher stays out of the history, so Alt+Left never lands on it
     });
     p.appendChild(b);
   }
@@ -208,4 +208,5 @@
   maybeAutoOpen();
   if (!autoTimer) input.focus();
 })();
+
 

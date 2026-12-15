@@ -24,8 +24,6 @@ $libPath = Join-Path $tpl 'src\lib.rs'
 $lib = [System.IO.File]::ReadAllText($libPath)
 if ($lib -notmatch 'od_toast') {
   if ($installed -ne '3.22.0') { throw "The toast patch was written for pake-cli 3.22.0; check patches/README.md before using $installed" }
-  $a1 = "mod app;`n"
-  $a2 = "    let (pake_config, tauri_config) = get_pake_config();`n"
   $nl = if ($lib.Contains("`r`n")) { "`r`n" } else { "`n" }
   $a1 = "mod app;$nl"; $a2 = "    let (pake_config, tauri_config) = get_pake_config();$nl"
   if (-not $lib.Contains($a1) -or -not $lib.Contains($a2)) { throw 'patch anchors not found in lib.rs' }
@@ -61,3 +59,4 @@ $hash = (Get-FileHash $out -Algorithm SHA256).Hash
 "Built: $out"
 "Size:  {0:N0} bytes" -f (Get-Item $out).Length
 "SHA-256: $hash"
+

@@ -2,7 +2,8 @@
 //  - plain F11: native window fullscreen (Ctrl+Shift+F11 stays with Orca);
 //  - Ctrl+= / Ctrl+- / Ctrl+0 (and numpad): native WebView zoom when the page did not take the key; the level is kept
 //    per server in localStorage "htmlZoom" and applied again on every page load;
-//  - Ctrl+P that Orca did not claim is cancelled (it would open WebView2's print preview).
+//  - Ctrl+P and Ctrl+Shift+P that Orca did not claim are cancelled (WebView2 opens its print preview and the system
+//    print dialog for them; Edge opens print preview and an InPrivate window).
 (function () {
   "use strict";
   var B = window.__odBridge;
@@ -33,6 +34,7 @@
   });
   window.addEventListener("keydown", function (e) {
     if (!e.isTrusted || e.defaultPrevented) return;
-    if (e.ctrlKey && !e.shiftKey && !e.altKey && !e.metaKey && e.key && e.key.toLowerCase() === "p") e.preventDefault();
+    if (e.ctrlKey && !e.altKey && !e.metaKey && e.key && e.key.toLowerCase() === "p") e.preventDefault();
   });
 })();
+

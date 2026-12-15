@@ -7,7 +7,7 @@
   window.__odSwitch = true;
   document.documentElement.setAttribute("data-orca-desktop", "1");
   var HIDE_KEY = "orca.desktop.switchTab.hidden", tab = null;
-  function go() { location.assign(R.LAUNCHER_ORIGIN + "/index.html#switch"); }
+  function go() { location.replace(R.LAUNCHER_ORIGIN + "/index.html#switch"); }
   function hidden() { try { return localStorage.getItem(HIDE_KEY) === "1"; } catch (e) { return false; } }
   function setHidden(v) {
     try { if (v) localStorage.setItem(HIDE_KEY, "1"); else localStorage.removeItem(HIDE_KEY); } catch (e) { /* ignore */ }
@@ -39,3 +39,4 @@
   new MutationObserver(function () { if (tab && !tab.isConnected && document.body) document.body.appendChild(tab); })
     .observe(document.documentElement, { childList: true });
 })();
+
