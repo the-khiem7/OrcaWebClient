@@ -1,0 +1,109 @@
+# Orca Desktop
+
+Orca Desktop is a Windows app that shows [Orca Web](https://github.com/stablyai/orca) in its own window. You run an Orca runtime on a machine you control, publish its web client through a Cloudflare Tunnel, and open that address in Orca Desktop. The app adds a tray icon, native notifications and a server list. Everything else is Orca Web itself.
+
+One download works for any tunnel address. You do not rebuild the app when your address changes.
+
+## Requirements
+
+- Windows 10 or 11, x64.
+- The Microsoft Edge WebView2 Runtime. It ships with Windows 11 and current Windows 10 updates. If the app does not start, install the Evergreen runtime from Microsoft.
+- An Orca runtime reachable over HTTPS (see the next section).
+
+There is no installer. `Orca Desktop.exe` runs from any folder.
+
+## Publish Orca Web through a Cloudflare Tunnel
+
+1. Start the Orca runtime with its web client and tell it the public address it will be reached at, for example:
+
+   ```powershell
+   orca serve --port 6790 --bind 127.0.0.1 --pairing-address wss://<your-orca>.example.com
+   ```
+
+2. Point a Cloudflare Tunnel at the runtime. For a named tunnel, add a public hostname `<your-orca>.example.com` whose service is `http://127.0.0.1:6790`. For a quick test, `cloudflared tunnel --url http://127.0.0.1:6790` prints a temporary `https://....trycloudflare.com` address (it changes on every start).
+3. Open `https://<your-orca>.example.com/` in a browser once to check that Orca Web loads.
+4. Create a pairing link for the app with `orca pair --address wss://<your-orca>.example.com`. The web form of it looks like `https://<your-orca>.example.com/web-index.html#pairing=...`. Treat it like a password: anyone holding it can pair a device.
+
+The address must be `https://` (the app also accepts `http://localhost:<port>` for local tests).
+
+## First run
+
+1. Start `Orca Desktop.exe`. The launcher page opens.
+2. Paste the server address (`https://<your-orca>.example.com`) or the whole pairing link into the field and choose **Add and connect**. A pasted pairing link is used once to pair and is not stored by the launcher.
+3. Orca Web loads in the window and pairs. From then on the app opens this server by itself when it starts. A 1.2 second countdown is shown first. Press **Escape**, Shift, Ctrl or Alt (or click **Cancel**) to stay on the launcher.
+
+Pairing is stored by Orca Web in the app's WebView2 profile (`%APPDATA%\Orca Desktop`), per server address, as it is in a browser. Deleting that folder removes all pairings.
+
+## Switching servers
+
+- Press **Ctrl+Alt+Shift+S**, or hover the small **Switch server** tab at the bottom centre of the window and click it. This opens the launcher with your server list.
+- In the list you can **Open**, **Rename** and **Remove** a server, and turn off "Open the last used server when the app starts". Removing a server does not delete its pairing from the profile.
+- **Ctrl+Alt+Shift+H** hides or shows the Switch server tab.
+
+## Cloudflare Access
+
+If your tunnel hostname is protected by Cloudflare Access, the login pages (`*.cloudflareaccess.com` and the common identity providers: Google, Microsoft, Okta, GitHub sign-in) stay inside the app, and the Access cookie is kept in the profile. This is built from Cloudflare's documentation and exercised against a local simulation of the login chain only. It has not been verified against a live Access application.
+
+## Permission prompts
+
+WebView2 asks the first time a server needs one of these, once per server address, and remembers the answer:
+
+- **Microphone**, for voice dictation.
+- **Clipboard**, "See text and images copied to the clipboard", the first time you paste into a terminal or paste an image.
+
+Choose **Allow**. A **Block** answer can only be undone by deleting the profile folder (which also removes pairings).
+
+## Notifications
+
+When Orca Web reports that an agent finished or a terminal needs attention, the app shows a Windows notification titled "Orca Desktop". Orca's own notification settings (enabled, agent finished, terminal bell, suppress when focused) apply.
+
+To show notifications from a portable exe, the app registers its name and icon for the current user at every start:
+
+- registry key `HKCU\Software\Classes\AppUserModelId\vn.id.duykhiem.orcadesktop` (values `DisplayName` and `IconUri`),
+- the icon file `%LOCALAPPDATA%\vn.id.duykhiem.orcadesktop\toast-icon.png`.
+
+No administrator rights are needed. To remove both:
+
+```powershell
+Remove-Item 'HKCU:\Software\Classes\AppUserModelId\vn.id.duykhiem.orcadesktop' -Recurse
+Remove-Item "$env:LOCALAPPDATA\vn.id.duykhiem.orcadesktop" -Recurse
+```
+
+## Window, tray and keyboard
+
+- Closing the window hides it to the tray icon; the app and your sessions keep running. Left-click the tray icon to show it again, or use its menu to quit. Starting the exe a second time shows the existing window.
+- Added shortcuts: **F11** toggles full screen. **Ctrl+=**, **Ctrl+-**, **Ctrl+0** zoom the page (kept per server). **Ctrl+Alt+Shift+S** and **Ctrl+Alt+Shift+H** as above. A **Ctrl+P** or **Ctrl+Shift+P** that Orca does not use is ignored instead of opening a print dialog.
+- Pake's own web shortcuts are turned off, so every Orca Web key binding reaches Orca.
+- Links to other sites open in your default browser. Ctrl+click or middle-click on any link also opens the default browser.
+
+## Known limits
+
+- Windows x64 only. No installer, no `orca://` protocol handler, no global activation shortcut, one window.
+- Orca Web features that are desktop-only in the web client (see `docs/feature-parity.md` section 6) are not available here either.
+- A server that does not load leaves a WebView2 error page. Press Ctrl+Alt+Shift+S (if the inject ran) or restart the app and press Escape during the countdown.
+- Clicks on links inside iframes on a remote page are not routed by the app.
+- Cloudflare Access: see above.
+- Results of the feature-parity run are in `docs/parity-checklist.md`.
+
+## Build from source
+
+Tools: Node 22.12 or newer, pnpm, Rust stable with the MSVC toolchain, Visual Studio Build Tools 2022 with the C++ workload, the WebView2 Runtime.
+
+```powershell
+cd app
+pwsh -File build.ps1
+```
+
+The script installs the pinned `pake-cli` (see `app/package.json`), applies the small toast patch to Pake's template (`app/patches/README.md`), builds with a short `CARGO_TARGET_DIR` (`%LOCALAPPDATA%\od-target`, because the pnpm path is too long for the linker otherwise), and copies `Orca Desktop.exe` to `dist/`, printing its size and SHA-256. A first build takes 10 to 15 minutes. Pake also tries to build an MSI; it is not used and a failure of that step is harmless.
+
+Tests:
+
+```powershell
+cd app
+pnpm test                                   # input parser and link rule unit tests
+$env:OD_ALLOW_WIPE = 1                      # the e2e scripts delete the app profile
+node test/e2e-server.mjs --url https://<your-orca>.example.com   # smoke test against a server
+node test/e2e-switch.mjs                    # launcher: restart restore, switch, isolation (local simulation; needs openssl, or set OPENSSL)
+```
+
+Layout: `app/launcher` (launcher and bridge page), `app/inject` (scripts injected into every page), `app/patches` (Pake template patch), `app/icons`, `app/test`. `spikes/` keeps the two investigations the design is based on, and `docs/` holds the parity inventory and checklist.
