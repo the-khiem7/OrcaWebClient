@@ -1,5 +1,5 @@
 # Helpers dot-sourced by the manual test steps: . .\tests\lib.ps1
-$script:Root = Split-Path $PSScriptRoot
+$script:Root = $PSScriptRoot
 $script:Tmp = Join-Path $env:TEMP 'od-desktop'
 function Cdp { node (Join-Path $script:Root 'cdp-cli.mjs') @args }
 function Keys { & (Join-Path $script:Root 'sendkeys.ps1') -Keys $args }
@@ -19,4 +19,5 @@ function PromptButton([string]$Id = 'allow-button') {
 function PromptText { node (Join-Path $script:Root 'cdp-cli.mjs') eval "document.body.innerText" --target permission-request }
 
 function ClickText([string]$Text) { Cdp eval "(()=>{const el=[...document.querySelectorAll('[role=menuitem],button,a,[role=tab],label,div,span')].filter(e=>e.innerText&&e.innerText.trim()==='$Text'&&e.getBoundingClientRect().width>0).pop(); if(!el) return 'none'; el.click(); return 'ok'})()" }
+
 
