@@ -20,7 +20,7 @@ function cert() {
   const key = path.join(dir, "key.pem"), crt = path.join(dir, "crt.pem");
   if (!fs.existsSync(key)) {
     const san = HOSTS.map((h) => "DNS:" + h).join(",");
-    const openssl = process.env.OPENSSL || "C:\\Program Files\\Git\\usr\\bin\\openssl.exe";
+    const openssl = process.env.OPENSSL || "openssl";
     execFileSync(openssl, ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", key, "-out", crt, "-days", "3", "-subj", "/CN=orca-sim.example.test", "-addext", "subjectAltName=" + san], { stdio: "ignore" });
   }
   return { key: fs.readFileSync(key), cert: fs.readFileSync(crt) };
