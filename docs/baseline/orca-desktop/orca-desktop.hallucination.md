@@ -4,7 +4,7 @@ pack: "orca-desktop"
 document: "hallucination"
 status: "active"
 updated: "2026-12-15"
-code_ref: "14a9fae"
+code_ref: "3f4e090"
 ---
 
 # Orca Desktop: open questions and decisions
@@ -33,6 +33,9 @@ code_ref: "14a9fae"
 | OD-D18 | Lesson: unclaimed Ctrl+Shift+P opened the Windows print dialog | closed | |
 | OD-D19 | Lesson: Alt+Left went back to the launcher | closed | OD-D10 |
 | OD-D20 | Lesson: Ctrl+K and Ctrl+P open no palette in this web build, in Edge too | closed | |
+| OD-D21 | Lesson: the app window ignores a minimized start | closed | |
+| OD-D22 | Lesson: the real runtime offers a browser tab, so FP-34 was testable there | closed | |
+| OD-D23 | Lesson: `orca pair` adds the device when the link is created | closed | OD-D9 |
 
 ## Open questions
 
@@ -173,4 +176,22 @@ Entries OD-D10 to OD-D14 close the open questions with the choices of the produc
 
 - What was believed (parity spike open item): the palette not opening on Ctrl+K or Ctrl+P was a defect of the shell.
 - What disproved it: the same tunnel in Edge with a separate profile behaves the same: the keydown reaches the page, is not prevented, and no overlay opens, with real key presses and with CDP keys, from the sidebar, the body and the file tree. The palette opens from the sidebar Search button in both.
-- Consequence: not a shell defect; recheck on the Orca Web build of the real tunnel in OD-P8 [agent].
+- Consequence: not a shell defect; rechecked on the Orca Web build of the real tunnel in OD-P8 (OD-P8 section of `docs/parity-checklist.md`): Ctrl+K from the page body opened no palette there either [agent].
+
+### OD-D21: lesson, the app window ignores a minimized start
+
+- What was believed: `Start-Process -WindowStyle Minimized` starts the app minimized, so a test run never shows a window.
+- What disproved it: the Tauri window opened normal (not iconic, visible) behind other windows, although it did not take the foreground. Later in the same run it was found not minimized again and its viewport had changed (1,119 x 699 CSS px at first, 1,306 x 737 later), so coordinates measured earlier clicked the wrong controls.
+- Fix: minimize the window after the start with `ShowWindow(handle, SW_SHOWMINNOACTIVE)` (7), which does not activate it, and check `IsIconic` and the viewport size before any coordinate click; read `innerWidth` and the screenshot size again after every window state change [agent].
+
+### OD-D22: lesson, the real runtime offers a browser tab
+
+- What was believed: this web client build shows no runtime browser tab (OD-P7, FP-34 untestable, in Edge too).
+- What disproved it: on the real runtime the new-tab menu has a browser item and a tab for `https://example.com` got its page title. The pane is a remote browser stream rendered by the runtime; the first load showed "Browser stream timed out" and one click on Reconnect rendered the page. The throwaway runtime probably lacked the browser backend.
+- Consequence: FP-34 is a pass on the real tunnel (`docs/parity-checklist.md`, OD-P8). Whether the stream timeout recurs on a first load was not measured [agent].
+
+### OD-D23: lesson, `orca pair` adds the device when the link is created
+
+- What was believed: a device exists only after the app uses the link.
+- What disproved it: `orca pair devices` listed a new device (3 to 4) right after `orca pair --json`, before the link was pasted anywhere, and its id is inside the link's code (`pairedDeviceId`). An unused link therefore leaves a device behind.
+- Consequence: record the count before creating a link and revoke that device with `orca pair revoke <id>` at the end, even when the link was never used. The README's `orca pair` step has the same effect [agent].

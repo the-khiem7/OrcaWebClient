@@ -4,7 +4,7 @@ pack: "orca-desktop"
 document: "roadmap"
 status: "active"
 updated: "2026-12-15"
-code_ref: "14a9fae"
+code_ref: "3f4e090"
 ---
 
 # Orca Desktop: roadmap
@@ -20,7 +20,7 @@ code_ref: "14a9fae"
 | OD-P5 | Decide approach and flags | complete | OD-P3, OD-P4 |
 | OD-P6 | Build the app | complete | OD-P5 |
 | OD-P7 | Parity verification on the temporary tunnel | complete | OD-P6 |
-| OD-P8 | Final acceptance on a real user tunnel | not started | OD-P7 |
+| OD-P8 | Final acceptance on a real user tunnel | partially complete | OD-P7 |
 
 ## OD-P1: feature inventory
 
@@ -73,7 +73,7 @@ code_ref: "14a9fae"
 - Goal: pair a device to a real runtime through a real tunnel and run the parity checklist once more.
 - Gate: checklist passes on the real tunnel. Access behaviour stays marked not verified unless an Access-protected tunnel is used (OD-D9).
 - Carry-over to check here: FP-34, FP-38, FP-39 and FP-49 on a runtime that has a browser tab, voice, an agent account and the mobile page; FP-16 and FP-25 in the chat composer; the agent-finished toast from a real agent run and toast click routing; FP-06 PC sleep and resume; FP-45 live Windows theme switch; FP-13 with a real Windows IME; FP-27 tab and worktree reordering; the Ctrl+K palette on that Orca Web build (OD-D20); a hand drag from Explorer (FP-26).
-- Status: not started. Entered only after OD-P7 passes (OD-D8).
+- Status: partially complete, 2026-12-15, `docs/parity-checklist.md` section "OD-P8". One device was paired to a real runtime through its tunnel and revoked at the end (3 devices before, 4 during, 3 after). The app restored the pairing and the last server after a restart, and after a reload. Of FP-01 to FP-53: 23 pass (N/A rows counted as pass), 0 pass-with-fix, 0 fail, 30 not run. Closed here: FP-34 (OD-D22), FP-39 (composer paste and attach, no agent started), the agent-finished and terminal-bell notifications (delivered through the bridge), FP-45 read only, large diff view, the Ctrl+K palette (OD-D20), FP-16 and FP-25 in the chat composer. Remaining: (1) the "needs real input" batch in the checklist (OS accelerators, terminal clipboard, IME, drag, permission prompts and `beforeunload`, links to the default browser, tray and hide-on-close, toast click routing, live Windows theme switch, sleep and resume), run only with the owner's approval of real OS input; (2) FP-38 dictation and FP-49 mobile page, which need a setting changed or the microphone prompt answered; (3) checks that would change the real runtime or need a second server (FP-07, FP-22, FP-23, FP-28, FP-30, FP-32, FP-33, FP-37, FP-43, FP-48); (4) Cloudflare Access, not verified because the tunnel has no Access application (OD-D9). Gate: not met until those rows run or the owner accepts them as deliberate gaps.
 
 ## Risks
 
@@ -86,10 +86,11 @@ code_ref: "14a9fae"
 | Microphone permission in WebView2 | OD-P2, OD-P3 | WebView2 prompts once per origin, remembered |
 | Shortcut collisions | OD-P2, OD-D4 | closed for the walked keys; OD-D18, OD-D19 |
 | Pake F11 handler | OD-P2 | replaced by `od-keys.js` (plain F11 only) |
-| Access login flow unverified | OD-D9, OD-P8 | open: simulation only |
+| Access login flow unverified | OD-D9, OD-P8 | open: simulation only; the real tunnel has no Access application |
+| A pairing link leaves a device behind until it is revoked | OD-D23 | closed for this run: revoked |
 | Toast patch tied to pake-cli 3.22.0 | OD-D12, OD-D16 | `build.ps1` refuses another version |
 | A "Block" answer to a permission prompt can only be undone by deleting the profile | OD-P2 | open, as in the parity spike |
 
 ## Next action
 
-Start OD-P8: on a real Orca runtime published through its own Cloudflare Tunnel, add the server in a fresh `dist/Orca Desktop.exe` profile with a pairing link, walk `docs/parity-checklist.md` again with the carry-over list above, then revoke the test device.
+Ask the owner to approve one batch of real OS input on the real tunnel (the "Needs real input" list in `docs/parity-checklist.md`), then pair a fresh device, run that batch with `app/test/tools` input scripts, update the OD-P8 section and revoke the device. Close OD-P8 when those rows run or the owner accepts them as gaps.

@@ -4,7 +4,7 @@ pack: "orca-desktop"
 document: "sourcecode"
 status: "active"
 updated: "2026-12-15"
-code_ref: "14a9fae"
+code_ref: "3f4e090"
 ---
 
 # Orca Desktop: source code

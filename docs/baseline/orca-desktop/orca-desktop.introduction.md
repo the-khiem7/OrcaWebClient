@@ -4,7 +4,7 @@ pack: "orca-desktop"
 document: "introduction"
 status: "active"
 updated: "2026-12-15"
-code_ref: "14a9fae"
+code_ref: "3f4e090"
 ---
 
 # Orca Desktop: introduction
@@ -20,7 +20,8 @@ Each user runs their own Orca runtime and publishes its web client through a Clo
 - Implemented: the app in `app/` (launcher and bridge, injected scripts, Pake config, toast patch, icon, build script, tests), the end-user guide `README.md`, the two spikes in `spikes/` with their reports in `docs/spikes/`, the parity inventory `docs/feature-parity.md` and the parity result `docs/parity-checklist.md`. Code layout: `orca-desktop.sourcecode.md`.
 - Verified: `app/build.ps1` builds `dist/Orca Desktop.exe` (portable, 8,465,408 bytes). The built exe was run against two throwaway runtimes behind temporary quick tunnels: 37 rows pass, 12 pass with an app fix, 0 fail, 4 untestable on a throwaway runtime (FP-34, FP-38, FP-39, FP-49). Toasts show from the portable exe. Cloudflare Access was exercised only against a local simulation (OD-D9).
 - Decided: OD-D1 to OD-D20 in `orca-desktop.hallucination.md`. No question is open.
-- Not done: final acceptance on a real user tunnel (OD-P8).
+- Verified on a real user tunnel (OD-P8, 2026-12-15): pairing through the launcher, restore after restart and reload, the browser tab (FP-34), chat composer paste and attach, agent-finished and terminal-bell notifications through the bridge; 23 of 53 rows pass, 0 fail, 30 not run (real input needed or the check would change the real runtime).
+- Not done: the OD-P8 rows that need real OS input, dictation, the mobile page, and Cloudflare Access (no Access application on that tunnel).
 ## Target
 
 - Full feature parity with Orca Web running in Edge or Chrome. If a feature is missing, users have no reason to use the app instead of the browser. The 53 rows FP-01 to FP-53 in `docs/feature-parity.md` are the acceptance checklist. That file also holds the shortcut collisions (its section 3), the outbound navigation targets (section 4), the Pake configuration implied by the matrix (section 5), the features stubbed in the web client that are not part of parity (section 6), and the unknowns (section 7). This pack refers to it and does not copy it.
