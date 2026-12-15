@@ -1,0 +1,13 @@
+{
+  "name": "orca-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Orca Desktop: a Pake shell for Orca Web published through a Cloudflare Tunnel",
+  "devDependencies": {
+    "pake-cli": "3.22.0"
+  },
+  "scripts": {
+    "test": "node --test test/parse.test.mjs test/rule.test.mjs",
+    "build": "pwsh -File build.ps1"
+  }
+}

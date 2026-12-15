@@ -1,0 +1,28 @@
+{
+  "name": "Orca Desktop",
+  "identifier": "vn.id.duykhiem.orcadesktop",
+  "title": "Orca Desktop",
+  "icon": "./icons/icon.ico",
+  "systemTrayIcon": "./icons/tray.ico",
+  "width": 1280,
+  "height": 800,
+  "minWidth": 800,
+  "minHeight": 560,
+  "disabledWebShortcuts": true,
+  "showSystemTray": true,
+  "hideOnClose": true,
+  "keepBinary": true,
+  "iterativeBuild": true,
+  "windowsToolchain": "msvc",
+  "targets": "x64",
+  "inject": [
+    "./inject/od-rule.js",
+    "./inject/od-bridge.js",
+    "./inject/od-links.js",
+    "./inject/od-switch.js",
+    "./inject/od-keys.js",
+    "./inject/od-clipboard.js",
+    "./inject/od-notify.js",
+    "./inject/od-theme.js"
+  ]
+}

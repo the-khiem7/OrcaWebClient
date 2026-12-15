@@ -1,0 +1,63 @@
+# Reproducible build of "Orca Desktop.exe" (portable, no installer). Output: ..\dist\Orca Desktop.exe
+#   pwsh -File build.ps1            # from the app folder
+# Needs: Node >= 22.12, pnpm, Rust stable (MSVC), Visual Studio Build Tools 2022 (C++ workload), WebView2 Runtime.
+$ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
+$pkg = Get-Content package.json -Raw | ConvertFrom-Json
+$pinned = $pkg.devDependencies.'pake-cli'
+if ($pinned -notmatch '^\d+\.\d+\.\d+$') { throw "pake-cli must be pinned to an exact version in package.json (found '$pinned')" }
+
+pnpm install --frozen-lockfile
+if ($LASTEXITCODE -ne 0) { throw 'pnpm install failed' }
+$tpl = Join-Path $PSScriptRoot 'node_modules\pake-cli\src-tauri'
+$installed = (Get-Content (Join-Path $PSScriptRoot 'node_modules\pake-cli\package.json') -Raw | ConvertFrom-Json).version
+if ($installed -ne $pinned) { throw "installed pake-cli $installed differs from pinned $pinned" }
+
+# --- Template patch: register the toast identity (see patches/README.md). ------------------------------------------
+# A hard-linked file in a pnpm store must not be edited in place; .npmrc copies packages, and files are rewritten
+# (delete, then create) so no other copy changes.
+function Write-Fresh([string]$path, [string]$text) {
+  if (Test-Path $path) { Remove-Item $path -Force }
+  [System.IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($false)))
+}
+$libPath = Join-Path $tpl 'src\lib.rs'
+$lib = [System.IO.File]::ReadAllText($libPath)
+if ($lib -notmatch 'od_toast') {
+  if ($installed -ne '3.22.0') { throw "The toast patch was written for pake-cli 3.22.0; check patches/README.md before using $installed" }
+  $a1 = "mod app;`n"
+  $a2 = "    let (pake_config, tauri_config) = get_pake_config();`n"
+  $nl = if ($lib.Contains("`r`n")) { "`r`n" } else { "`n" }
+  $a1 = "mod app;$nl"; $a2 = "    let (pake_config, tauri_config) = get_pake_config();$nl"
+  if (-not $lib.Contains($a1) -or -not $lib.Contains($a2)) { throw 'patch anchors not found in lib.rs' }
+  $call = "    #[cfg(windows)]$nl    od_toast::register_toast_identity(&tauri_config.identifier, tauri_config.product_name.as_deref().unwrap_or(`"Orca Desktop`"));$nl"
+  $lib = $lib.Replace($a1, "mod app;${nl}mod od_toast;$nl").Replace($a2, $a2 + $call)
+  Write-Fresh $libPath $lib
+}
+Copy-Item (Join-Path $PSScriptRoot 'patches\od_toast.rs') (Join-Path $tpl 'src\od_toast.rs') -Force
+Copy-Item (Join-Path $PSScriptRoot 'patches\od-toast.png') (Join-Path $tpl 'png\od-toast.png') -Force
+
+# --- Build ------------------------------------------------------------------------------------------------------
+# The pnpm path of pake-cli plus Cargo's nested folders exceeds MAX_PATH (260) and fails the link step (LNK1104).
+$target = Join-Path $env:LOCALAPPDATA 'od-target'
+$env:CARGO_TARGET_DIR = $target
+$started = Get-Date
+pnpm exec pake ./launcher --config pake.config.json
+$exitCode = $LASTEXITCODE
+
+# --- Collect ----------------------------------------------------------------------------------------------------
+# Pake leaves the raw binary (--keep-binary) and may try an MSI; only the exe is shipped (the MSI step can fail
+# without harm, for example when the Windows Installer service cannot start).
+$dist = Join-Path (Split-Path $PSScriptRoot -Parent) 'dist'
+New-Item -ItemType Directory $dist -Force | Out-Null
+$exe = Get-ChildItem $PSScriptRoot -File -Filter '*.exe' | Where-Object { $_.LastWriteTime -gt $started } | Select-Object -First 1
+if (-not $exe) {
+  $exe = Get-ChildItem (Join-Path $target 'x86_64-pc-windows-msvc\release') -File -Filter 'pake*.exe' | Where-Object { $_.LastWriteTime -gt $started } | Select-Object -First 1
+}
+if (-not $exe) { throw "No exe was produced (pake exit code $exitCode)" }
+$out = Join-Path $dist 'Orca Desktop.exe'
+Copy-Item $exe.FullName $out -Force
+Get-ChildItem $PSScriptRoot -File | Where-Object { $_.Extension -in '.exe', '.msi' } | Remove-Item -Force
+$hash = (Get-FileHash $out -Algorithm SHA256).Hash
+"Built: $out"
+"Size:  {0:N0} bytes" -f (Get-Item $out).Length
+"SHA-256: $hash"
