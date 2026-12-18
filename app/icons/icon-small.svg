@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">
+  <!-- Simplified "wave into fin" for 16, 24 and 32 px: thicker shape, larger eye patch, no water line,
+       no shadow, stronger tile edge. Original drawing. -->
+  <defs>
+    <clipPath id="tile"><rect width="100" height="100" rx="20"/></clipPath>
+    <linearGradient id="tLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fafd"/><stop offset="1" stop-color="#d3e0ec"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a3560"/><stop offset=".6" stop-color="#136fae"/><stop offset="1" stop-color="#22b4d0"/></linearGradient>
+    <mask id="eye"><rect width="100" height="100" fill="#fff"/><ellipse cx="77" cy="57" rx="8" ry="3.4" transform="rotate(16 77 57)" fill="#000"/></mask>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="100" height="100" fill="url(#tLight)"/>
+    <path mask="url(#eye)" d="M4 78C20 72 32 68 39 58C43 46 45 30 47 8C54 27 59 40 63 46C75 42 90 46 95 58C96 64 93 69 88 72C83 64 75 62 67 64C59 66 53 72 47 76C34 83 18 84 4 78Z" fill="url(#sea)"/>
+  </g>
+  <rect x="1" y="1" width="98" height="98" rx="19" fill="none" stroke="#5f7d99" stroke-opacity=".55" stroke-width="2"/>
+</svg>
