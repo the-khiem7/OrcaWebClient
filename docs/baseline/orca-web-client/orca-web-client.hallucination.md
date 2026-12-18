@@ -39,6 +39,7 @@ code_ref: "3f4e090"
 | OWC-D24 | Product name Orca Web Client | closed | OWC-D3 |
 | OWC-D25 | App icon mark "wave into fin" | closed | OWC-D15 |
 | OWC-D26 | Lesson: the exe carried build-machine paths | closed | OWC-D16 |
+| OWC-D27 | Lesson: notifications kept the earlier icon | closed | OWC-D25 |
 
 ## Open questions
 
@@ -216,3 +217,9 @@ Entries OWC-D10 to OWC-D14 close the open questions with the choices of the prod
 - What was believed: the portable exe holds only product data.
 - What disproved it: an ASCII scan of the 0.1.1 build found about 1,300 absolute paths of the build machine: Cargo registry and Rust toolchain sources under the user profile (Rust panic locations) and the absolute paths of the eight inject files (Pake embeds them in its config). The 0.1.0 build had the same content.
 - Fix: `app/build.ps1` maps `app/` to a free drive letter with `subst` for the build and sets `RUSTFLAGS` with `--remap-path-prefix` for the Cargo home, the rustup home, the target folder and the app folder. Verified: the rebuilt exe has no user-profile or repository path in ASCII or UTF-16; the only drive paths left are `O:\inject\owc-*.js` [agent].
+
+### OWC-D27: lesson, notifications kept the earlier icon
+
+- What was believed: rebuilding with the new `patches/owc-toast.png` changes the notification icon.
+- What disproved it: the 0.1.1 notifications still showed the earlier icon. The installed template still carried the toast patch from before the rename (a second `*_toast` module with the earlier icon), because `build.ps1` patched `lib.rs` only when it lacked `owc_toast`; both modules ran at start, and the older one wrote its icon last to the same file. A fixed `toast-icon.png` path could also be served from the Windows icon cache.
+- Fix: `build.ps1` reinstalls `pake-cli` from the lockfile when `lib.rs` declares any other `*_toast` module; `owc_toast.rs` writes `toast-icon-<hash>.png` (FNV-1a of the icon bytes), removes older `toast-icon*.png` files and points `IconUri` at the new name. Verified: one toast module in the template, and the written file has the same SHA-256 as `patches/owc-toast.png` [agent].
