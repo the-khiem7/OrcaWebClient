@@ -60,7 +60,7 @@ When Orca Web reports that an agent finished or a terminal needs attention, the 
 To show notifications from a portable exe, the app registers its name and icon for the current user at every start:
 
 - registry key `HKCU\Software\Classes\AppUserModelId\vn.id.duykhiem.orca.webclient` (values `DisplayName` and `IconUri`),
-- the icon file `%LOCALAPPDATA%\vn.id.duykhiem.orca.webclient\toast-icon.png`.
+- the icon file `%LOCALAPPDATA%\vn.id.duykhiem.orca.webclient\toast-icon-<hash>.png` (the name changes when the icon changes, so Windows shows the current one).
 
 No administrator rights are needed. To remove both:
 

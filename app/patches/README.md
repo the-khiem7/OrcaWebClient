@@ -13,7 +13,7 @@ registry, so the app has to do it itself in Rust at start.
 
 | File | Change |
 |---|---|
-| `src/owc_toast.rs` (new, from `patches/owc_toast.rs`) | `register_toast_identity(identifier, display_name)` writes `HKCU\Software\Classes\AppUserModelId\<identifier>` with `DisplayName` and `IconUri`, and writes `%LOCALAPPDATA%\<identifier>\toast-icon.png`. Uses `windows-sys` Registry calls Pake already depends on. |
+| `src/owc_toast.rs` (new, from `patches/owc_toast.rs`) | `register_toast_identity(identifier, display_name)` writes `HKCU\Software\Classes\AppUserModelId\<identifier>` with `DisplayName` and `IconUri`, and writes `%LOCALAPPDATA%\<identifier>\toast-icon-<hash>.png` (FNV-1a hash of the icon bytes; older `toast-icon*.png` files are removed, so a new icon gets a new `IconUri` and is not served from the Windows icon cache). Uses `windows-sys` Registry calls Pake already depends on. |
 | `src/lib.rs` | `mod owc_toast;` and one call in `run_app()` right after `get_pake_config()`. |
 | `png/owc-toast.png` (new, from `patches/owc-toast.png`) | Icon embedded in the exe and written to disk for `IconUri`. |
 

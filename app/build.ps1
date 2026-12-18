@@ -22,6 +22,16 @@ function Write-Fresh([string]$path, [string]$text) {
 }
 $libPath = Join-Path $tpl 'src\lib.rs'
 $lib = [System.IO.File]::ReadAllText($libPath)
+# A template patched by an older version of this script (another module name) still runs that module, which can
+# overwrite the toast icon with an outdated one. Reinstall the pinned template from the lockfile in that case.
+if ([regex]::IsMatch($lib, '(?m)^mod (?!owc_toast;)\w+_toast;')) {
+  Write-Host 'Template carries an outdated toast patch; reinstalling pake-cli from the lockfile.'
+  Remove-Item (Join-Path $PSScriptRoot 'node_modules') -Recurse -Force
+  pnpm install --frozen-lockfile
+  if ($LASTEXITCODE -ne 0) { throw 'pnpm install failed' }
+  $lib = [System.IO.File]::ReadAllText($libPath)
+  if ([regex]::IsMatch($lib, '(?m)^mod \w+_toast;') -and $lib -notmatch 'owc_toast') { throw 'outdated toast patch survived the reinstall' }
+}
 if ($lib -notmatch 'owc_toast') {
   if ($installed -ne '3.22.0') { throw "The toast patch was written for pake-cli 3.22.0; check patches/README.md before using $installed" }
   $nl = if ($lib.Contains("`r`n")) { "`r`n" } else { "`n" }
