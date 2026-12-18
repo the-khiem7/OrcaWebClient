@@ -3,7 +3,7 @@ baseline_schema: "3.1.0"
 pack: "orca-web-client"
 document: "sourcecode"
 status: "active"
-updated: "2026-12-15"
+updated: "2026-12-18"
 code_ref: "3f4e090"
 ---
 
@@ -19,7 +19,7 @@ code_ref: "3f4e090"
 | `app/patches/` | `owc_toast.rs` (per-user AppUserModelID registration), `owc-toast.png`, `README.md` (what is patched and how to move to a newer Pake) (OWC-D12) |
 | `app/launcher/` | the packaged first page at `http://tauri.localhost`: `index.html`, `launcher.js` (server list in `localStorage["orca.webclient.launcher.v1"]`, auto-open, add, rename, remove), `parse.js` (input parser), `bridge.html` and `bridge.js` (native calls for remote pages) |
 | `app/inject/` | scripts Pake adds to every main-frame page, in this order: `owc-rule.js` (link rule, pure), `owc-bridge.js` (hidden bridge frame, `window.__owcBridge.call`), `owc-links.js` (link routing, OWC-D11, OWC-D13), `owc-switch.js` (Switch server tab and keys), `owc-keys.js` (F11, zoom, print keys), `owc-clipboard.js` (OWC-D14), `owc-notify.js` (OWC-D12), `owc-theme.js` (theme loop fix) |
-| `app/icons/` | `make-icon.ps1` and its outputs (OWC-D15) |
+| `app/icons/` | `icon.svg`, `icon-small.svg`, `make-icon.ps1` and its outputs (OWC-D15, OWC-D25) |
 | `app/test/` | unit tests (`parse.test.mjs`, `rule.test.mjs`), CDP scripts against a URL passed with `--url` or `OWC_URL` (`e2e-server.mjs`), the local HTTPS simulation (`sim-server.mjs`, `e2e-links.mjs`, `e2e-access.mjs`, `e2e-switch.mjs`), parity probes (`palette-keys.mjs`, `ime.mjs`, `cdp-drag.mjs`, `os-drop.mjs`, `file-input.mjs`, `dialog-probe.mjs`, `ctrl-click.mjs`, `net-proxy.mjs`) and OS-input helpers in `test/tools/` |
 | `spikes/` | the launcher and parity spikes, kept as the record |
 | `README.md` | the end-user guide |

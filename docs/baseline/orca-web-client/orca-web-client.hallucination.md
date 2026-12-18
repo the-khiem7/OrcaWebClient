@@ -3,7 +3,7 @@ baseline_schema: "3.1.0"
 pack: "orca-web-client"
 document: "hallucination"
 status: "active"
-updated: "2026-12-15"
+updated: "2026-12-18"
 code_ref: "3f4e090"
 ---
 
@@ -37,6 +37,8 @@ code_ref: "3f4e090"
 | OWC-D22 | Lesson: the real runtime offers a browser tab, so FP-34 was testable there | closed | |
 | OWC-D23 | Lesson: `orca pair` adds the device when the link is created | closed | OWC-D9 |
 | OWC-D24 | Product name Orca Web Client | closed | OWC-D3 |
+| OWC-D25 | App icon mark "wave into fin" | closed | OWC-D15 |
+| OWC-D26 | Lesson: the exe carried build-machine paths | closed | OWC-D16 |
 
 ## Open questions
 
@@ -146,7 +148,7 @@ Entries OWC-D10 to OWC-D14 close the open questions with the choices of the prod
 
 ### OWC-D15: the app icon is an original drawing
 
-- Decision: `app/icons/make-icon.ps1` draws the icon (a white fin over two wave lines on a blue rounded square) and writes `icon.ico`, `tray.ico` and `toast-icon.png`. Decided: during the build, 2026-12-15.
+- Decision: the app icon is an original drawing made for this project; the mark itself is set by OWC-D25. Decided: during the build, 2026-12-15.
 - Why: no licence file for Orca's artwork was found next to the Orca assets, so reusing the Orca logo could not be confirmed as allowed [agent].
 
 ### OWC-D16: pinned versions and the final flag set
@@ -202,3 +204,15 @@ Entries OWC-D10 to OWC-D14 close the open questions with the choices of the prod
 - Decision: the product name is `Orca Web Client` (executable `Orca Web Client.exe`, identifier `vn.id.duykhiem.orca.webclient`, pack `orca-web-client`, pack code `OWC`, file prefix `owc-`). It replaces the earlier working name in the app, the docs and the spikes. Decided: product brief, 2026-12-15.
 - Why: the earlier working name could be confused with the official Orca desktop app [user].
 - Consequence: the toast identity registry key and the per-user data folder use the new identifier; the README removal steps use the new identifier.
+
+### OWC-D25: app icon mark "wave into fin"
+
+- Decision: the icon is the "wave into fin" mark: one tapered shape runs as a wave, rises into an orca's tall dorsal fin and arches into the rounded head, with the white eye patch as negative space, deep blue to teal on a pale rounded tile. Sources are `app/icons/icon.svg` (48 px and up) and `app/icons/icon-small.svg` (16, 24 and 32 px: thicker shape, larger eye patch, no water line). `app/icons/make-icon.ps1` renders both at 1024 px with headless Edge and writes `icon.ico`, `tray.ico`, `toast-icon.png`, `icon-512.png` and `patches/owc-toast.png`. App version 0.1.1. Decided: product review, 2026-12-18.
+- Why: chosen from five drawn directions as the most graceful mark that still reads as an orca at 16 px; earlier rounds were rejected for reading as a mermaid tail, as flat clip art, as an over-rendered illustration and as a single-line sketch [user].
+- Consequence: the app icon, title bar, taskbar, tray and notification icon all use the new mark after a rebuild.
+
+### OWC-D26: lesson, the exe carried build-machine paths
+
+- What was believed: the portable exe holds only product data.
+- What disproved it: an ASCII scan of the 0.1.1 build found about 1,300 absolute paths of the build machine: Cargo registry and Rust toolchain sources under the user profile (Rust panic locations) and the absolute paths of the eight inject files (Pake embeds them in its config). The 0.1.0 build had the same content.
+- Fix: `app/build.ps1` maps `app/` to a free drive letter with `subst` for the build and sets `RUSTFLAGS` with `--remap-path-prefix` for the Cargo home, the rustup home, the target folder and the app folder. Verified: the rebuilt exe has no user-profile or repository path in ASCII or UTF-16; the only drive paths left are `O:\inject\owc-*.js` [agent].
