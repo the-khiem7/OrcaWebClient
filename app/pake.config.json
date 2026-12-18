@@ -2,7 +2,7 @@
   "name": "Orca Web Client",
   "identifier": "vn.id.duykhiem.orca.webclient",
   "title": "Orca Web Client",
-  "appVersion": "0.1.1",
+  "appVersion": "0.1.2",
   "icon": "./icons/icon.ico",
   "systemTrayIcon": "./icons/tray.ico",
   "width": 1280,
