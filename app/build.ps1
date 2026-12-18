@@ -38,9 +38,34 @@ Copy-Item (Join-Path $PSScriptRoot 'patches\owc-toast.png') (Join-Path $tpl 'png
 # The pnpm path of pake-cli plus Cargo's nested folders exceeds MAX_PATH (260) and fails the link step (LNK1104).
 $target = Join-Path $env:LOCALAPPDATA 'owc-target'
 $env:CARGO_TARGET_DIR = $target
+# Keep build-machine paths out of the binary. Rust embeds source paths (panic locations) and Pake embeds the
+# absolute inject paths in its config, so the build runs from a temporary drive letter mapped to this folder
+# and every remaining machine prefix is remapped to a neutral one.
+$cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
+$rustupHome = if ($env:RUSTUP_HOME) { $env:RUSTUP_HOME } else { Join-Path $env:USERPROFILE '.rustup' }
+$letter = @('O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W') | Where-Object { -not (Test-Path "${_}:\") } | Select-Object -First 1
+if (-not $letter) { throw 'No free drive letter for the build mapping (tried O to W)' }
+$drive = "${letter}:"
+subst $drive $PSScriptRoot
+if ($LASTEXITCODE -ne 0) { throw "subst $drive failed" }
+$env:RUSTFLAGS = (@(
+    "--remap-path-prefix=$cargoHome=/cargo",
+    "--remap-path-prefix=$rustupHome=/rustup",
+    "--remap-path-prefix=$target=/target",
+    "--remap-path-prefix=$drive\=/owc",
+    "--remap-path-prefix=$PSScriptRoot=/owc"
+  ) -join ' ')
 $started = Get-Date
-pnpm exec pake ./launcher --config pake.config.json
-$exitCode = $LASTEXITCODE
+Push-Location "$drive\"
+try {
+  pnpm exec pake ./launcher --config pake.config.json
+  $exitCode = $LASTEXITCODE
+}
+finally {
+  Pop-Location
+  subst $drive /d | Out-Null
+  Remove-Item Env:RUSTFLAGS -ErrorAction SilentlyContinue
+}
 
 # --- Collect ----------------------------------------------------------------------------------------------------
 # Pake leaves the raw binary (--keep-binary) and may try an MSI; only the exe is shipped (the MSI step can fail
