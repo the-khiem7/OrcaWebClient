@@ -3,7 +3,7 @@ baseline_schema: "3.1.0"
 pack: "orca-web-client"
 document: "roadmap"
 status: "active"
-updated: "2026-12-15"
+updated: "2026-12-18"
 code_ref: "3f4e090"
 ---
 
@@ -93,4 +93,4 @@ code_ref: "3f4e090"
 
 ## Next action
 
-Ask the owner to approve one batch of real OS input on the real tunnel (the "Needs real input" list in `docs/parity-checklist.md`), then pair a fresh device, run that batch with `app/test/tools` input scripts, update the OWC-P8 section and revoke the device. Close OWC-P8 when those rows run or the owner accepts them as gaps.
+The notification icon fix (OWC-D27, fixed `toast-icon.png` path) is built locally into `dist/Orca Web Client.exe` but not released; released 0.1.2 shows notifications without an icon. Confirm on screen that a notification shows the new icon, then publish it as 0.1.3 and mark 0.1.2 on its release page. After that: the owner-approved real-input batch for OWC-P8 ("Needs real input" in `docs/parity-checklist.md`).
