@@ -3,8 +3,8 @@ baseline_schema: "3.1.0"
 pack: "orca-web-client"
 document: "roadmap"
 status: "active"
-updated: "2026-12-18"
-code_ref: "3f4e090"
+updated: "2026-12-31"
+code_ref: "6f9716e"
 ---
 
 # Orca Web Client: roadmap
@@ -21,6 +21,7 @@ code_ref: "3f4e090"
 | OWC-P6 | Build the app | complete | OWC-P5 |
 | OWC-P7 | Parity verification on the temporary tunnel | complete | OWC-P6 |
 | OWC-P8 | Final acceptance on a real user tunnel | partially complete | OWC-P7 |
+| OWC-P9 | Launcher redesign | complete | OWC-P6 |
 
 ## OWC-P1: feature inventory
 
@@ -75,6 +76,12 @@ code_ref: "3f4e090"
 - Carry-over to check here: FP-34, FP-38, FP-39 and FP-49 on a runtime that has a browser tab, voice, an agent account and the mobile page; FP-16 and FP-25 in the chat composer; the agent-finished toast from a real agent run and toast click routing; FP-06 PC sleep and resume; FP-45 live Windows theme switch; FP-13 with a real Windows IME; FP-27 tab and worktree reordering; the Ctrl+K palette on that Orca Web build (OWC-D20); a hand drag from Explorer (FP-26).
 - Status: partially complete, 2026-12-15, `docs/parity-checklist.md` section "OWC-P8". One device was paired to a real runtime through its tunnel and revoked at the end (3 devices before, 4 during, 3 after). The app restored the pairing and the last server after a restart, and after a reload. Of FP-01 to FP-53: 23 pass (N/A rows counted as pass), 0 pass-with-fix, 0 fail, 30 not run. Closed here: FP-34 (OWC-D22), FP-39 (composer paste and attach, no agent started), the agent-finished and terminal-bell notifications (delivered through the bridge), FP-45 read only, large diff view, the Ctrl+K palette (OWC-D20), FP-16 and FP-25 in the chat composer. Remaining: (1) the "needs real input" batch in the checklist (OS accelerators, terminal clipboard, IME, drag, permission prompts and `beforeunload`, links to the default browser, tray and hide-on-close, toast click routing, live Windows theme switch, sleep and resume), run only with the owner's approval of real OS input; (2) FP-38 dictation and FP-49 mobile page, which need a setting changed or the microphone prompt answered; (3) checks that would change the real runtime or need a second server (FP-07, FP-22, FP-23, FP-28, FP-30, FP-32, FP-33, FP-37, FP-43, FP-48); (4) Cloudflare Access, not verified because the tunnel has no Access application (OWC-D9). Gate: not met until those rows run or the owner accepts them as deliberate gaps.
 
+## OWC-P9: launcher redesign
+
+- Goal: replace the one-column launcher with the direction picked on the sketch board (`design/launcher/board/`): direction A "Centred card" with the https fix from C, the add preview and bulleted causes from B, remove with undo and a 2 s countdown (OWC-D28 to OWC-D32). Keep storage schema v1, the never-stored pairing code, the framed guard, `#switch`, the preflight and `location.replace` navigation.
+- Gate: `pnpm test` passes; the headless check `app/test/launcher-ui.mjs` passes end to end (add, connect to a stub server, switch back, rename, pin and remove persist across a reload); captures of every state in light and dark at 800 x 560 and 960 x 640, plus 400 px, look finished next to their board frames; AA contrast in both themes.
+- Status: complete, 2026-12-31. `pnpm test`: 31 of 31 pass (12 new model tests). `node test/launcher-ui.mjs`: every check passes, including old v1 data loading unchanged, the `window.name` marker, the one-shot pairing fragment, the inert page while connecting, the 2 s countdown and the dialog focus trap. 72 captures with the board mapping, the deviations and the contrast table: `design/launcher/build/README.md`. The packaged-app scripts were updated for the new DOM (`#list li` count) but not run against a built exe in this phase.
+
 ## Risks
 
 | Risk | Where tracked | Status |
@@ -93,4 +100,4 @@ code_ref: "3f4e090"
 
 ## Next action
 
-The notification icon fix (OWC-D27, fixed `toast-icon.png` path) is built locally into `dist/Orca Web Client.exe` but not released; released 0.1.2 shows notifications without an icon. Confirm on screen that a notification shows the new icon, then publish it as 0.1.3 and mark 0.1.2 on its release page. After that: the owner-approved real-input batch for OWC-P8 ("Needs real input" in `docs/parity-checklist.md`).
+The notification icon fix (OWC-D27, fixed `toast-icon.png` path) is built locally into `dist/Orca Web Client.exe` but not released; released 0.1.2 shows notifications without an icon. Confirm on screen that a notification shows the new icon and that the redesigned launcher (OWC-P9) runs in the built exe (`node test/e2e-switch.mjs`), then publish it as 0.1.3 and mark 0.1.2 on its release page. After that: the owner-approved real-input batch for OWC-P8 ("Needs real input" in `docs/parity-checklist.md`).

@@ -3,8 +3,8 @@ baseline_schema: "3.1.0"
 pack: "orca-web-client"
 document: "introduction"
 status: "active"
-updated: "2026-12-15"
-code_ref: "3f4e090"
+updated: "2026-12-31"
+code_ref: "6f9716e"
 ---
 
 # Orca Web Client: introduction
@@ -19,7 +19,8 @@ Each user runs their own Orca runtime and publishes its web client through a Clo
 
 - Implemented: the app in `app/` (launcher and bridge, injected scripts, Pake config, toast patch, icon, build script, tests), the end-user guide `README.md`, the two spikes in `spikes/` with their reports in `docs/spikes/`, the parity inventory `docs/feature-parity.md` and the parity result `docs/parity-checklist.md`. Code layout: `orca-web-client.sourcecode.md`.
 - Verified: `app/build.ps1` builds `dist/Orca Web Client.exe` (portable, 8,465,408 bytes). The built exe was run against two throwaway runtimes behind temporary quick tunnels: 37 rows pass, 12 pass with an app fix, 0 fail, 4 untestable on a throwaway runtime (FP-34, FP-38, FP-39, FP-49). Toasts show from the portable exe. Cloudflare Access was exercised only against a local simulation (OWC-D9).
-- Decided: OWC-D1 to OWC-D20 in `orca-web-client.hallucination.md`. No question is open.
+- Decided: OWC-D1 to OWC-D32 in `orca-web-client.hallucination.md`. No question is open.
+- Launcher redesigned (OWC-P9, 2026-12-31): centred card with reachability dots, pinning, search above 8 servers, in-page dialogs and a 2 s countdown; verified headless, not yet in a released exe.
 - Verified on a real user tunnel (OWC-P8, 2026-12-15): pairing through the launcher, restore after restart and reload, the browser tab (FP-34), chat composer paste and attach, agent-finished and terminal-bell notifications through the bridge; 23 of 53 rows pass, 0 fail, 30 not run (real input needed or the check would change the real runtime).
 - Not done: the OWC-P8 rows that need real OS input, dictation, the mobile page, and Cloudflare Access (no Access application on that tunnel).
 ## Target

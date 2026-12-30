@@ -3,8 +3,8 @@ baseline_schema: "3.1.0"
 pack: "orca-web-client"
 document: "hallucination"
 status: "active"
-updated: "2026-12-18"
-code_ref: "3f4e090"
+updated: "2026-12-31"
+code_ref: "6f9716e"
 ---
 
 # Orca Web Client: open questions and decisions
@@ -40,6 +40,11 @@ code_ref: "3f4e090"
 | OWC-D25 | App icon mark "wave into fin" | closed | OWC-D15 |
 | OWC-D26 | Lesson: the exe carried build-machine paths | closed | OWC-D16 |
 | OWC-D27 | Lesson: notifications kept the earlier icon | closed | OWC-D25 |
+| OWC-D28 | Launcher redesign: centred card, with the https fix, the add preview and bulleted causes borrowed | closed | OWC-D10, OWC-D29 |
+| OWC-D29 | Launcher: in-page dialog, inline rename and remove with undo instead of `prompt()` and `confirm()` | closed | OWC-D28 |
+| OWC-D30 | Launcher: reachability dot words, never "Online" or "Connected" | closed | OWC-D28 |
+| OWC-D31 | Launcher: pinned servers first, search only above 8 servers | closed | OWC-D28 |
+| OWC-D32 | Launcher: auto-open countdown of 2 s | closed | OWC-D10 |
 
 ## Open questions
 
@@ -112,6 +117,7 @@ Entries OWC-D10 to OWC-D14 close the open questions with the choices of the prod
 - Rejected: A (one build per URL) - a rebuild per URL; kept only as a fallback [user].
 - Rejected: C (fixed origin, pairing code only) - client and runtime version skew, and a quick-tunnel host changes [user].
 - Rejected: D (fork Pake's Rust template) - a Rust fork to rebase on every Pake release; not needed because the bridge covers IPC [user].
+- Superseded in part: the countdown is 2 s since the launcher redesign (OWC-D32).
 - Consequence: remote pages get no Tauri IPC in a local build, so every native call goes through a hidden `bridge.html` frame on the launcher origin (open in the default browser, toast, fullscreen, zoom), which accepts messages only from its parent and rate-limits each operation [agent].
 
 ### OWC-D11: link rule decided at runtime by the inject
@@ -223,3 +229,39 @@ Entries OWC-D10 to OWC-D14 close the open questions with the choices of the prod
 - What was believed (0.1.1): rebuilding with the new `patches/owc-toast.png` changes the notification icon.
 - What disproved it: 0.1.1 notifications still showed the earlier icon, because the installed template still ran a toast module from before the rename, which wrote the earlier icon last. In 0.1.2 the icon file was renamed to `toast-icon-<hash>.png` and the old `toast-icon.png` deleted; notifications then showed no icon at all. Windows keeps using the `IconUri` it already resolved for an app id, so moving or deleting the file breaks the icon.
 - Fix: `build.ps1` reinstalls `pake-cli` from the lockfile when `lib.rs` declares another `*_toast` module (kept from 0.1.2); `owc_toast.rs` writes the icon to the fixed `toast-icon.png` again and leaves other files alone. Verified so far: one toast module in the template, the file at the registered path is byte-identical to the new icon, and a toast for the app id was shown. Not yet verified: the rendered icon on screen [agent].
+
+## Launcher redesign
+
+Entries OWC-D28 to OWC-D32 come from the launcher design review of 2026-12-31, which picked one direction of the sketch board in `design/launcher/board/` and the parts borrowed from the other two. The review gave the picks without reasons; the Why lines are `[agent]`. Evidence: OWC-P9.
+
+### OWC-D28: launcher redesign, direction A "Centred card"
+
+- Decision: the launcher is one centred card. The last used server is a hero block with Open; the countdown, the connection steps and the not reachable help take the hero's place, on the server they concern. The list ("Pinned", then "Recent") and Add server sit below it. Borrowed: the one-click "Use https://..." fix for an `http://` address on a public host (direction C), the preview of the row that adding will create and the bulleted likely causes in the not reachable block (direction B). Decided: launcher design review, 2026-12-31.
+- Why: the closest layout to the old launcher, so the e2e ids (`#input`, `#add-connect`, `#add-only`, `#list li .url`, `li button.primary`, `#opening`, `#msg`) keep a natural home; returning users see the list first instead of a form; status, progress and errors have one fixed place [agent].
+- Rejected: B "Split panel" - Open moves from each row into a detail pane, one more step for the common task and for every e2e script [agent].
+- Rejected: C "Command palette" - one field for search and add is hard to discover on first run and the e2e scripts would be rewritten around arrow keys [agent].
+- Consequence: `app/launcher/` holds `model.js` (pure, Node-tested), `tokens.css` (a copy of `design/launcher/tokens.css`) and `mark.svg` (a copy of `app/icons/icon.svg`), because the packaged app holds only that folder.
+
+### OWC-D29: in-page dialogs and inline edit instead of `prompt()` and `confirm()`
+
+- Decision: rename is inline in the row (Enter saves, Esc cancels, 60 characters, empty keeps the old name). Edit address is a `<dialog>` opened with `showModal()`, with a Tab focus trap, Esc to close and focus back on the control that opened it. Remove takes effect in the list at once and shows a toast with Undo for 6 s; it becomes final when the toast closes, on Dismiss or on the next action, and Undo puts the row back in its place with its id and times. Decided: launcher design review, 2026-12-31.
+- Why: in WebView2 `prompt()` and `confirm()` are unstyled system boxes titled with the page origin that ignore dark mode and block the page; a remove loses nothing that cannot be added back, since the pairing stays in the app profile, so an undo costs one click less than a confirm [agent].
+- Rejected: a confirm dialog for remove (board frame `A-remove-confirm`) - an extra step on every remove [agent].
+- Consequence: until the toast closes the stored list still holds the removed server, so closing the app during the 6 s keeps it.
+
+### OWC-D30: reachability dot wording
+
+- Decision: each saved server shows a dot plus words: "Reachable", "Not reachable", "Checking" or "Not checked", with the check time in the tooltip and the accessible name. Never "Online" or "Connected". The launcher checks every saved server when it loads, pinned first, at most 4 at a time, with the same `fetch(origin + "/", {mode: "no-cors"})` and 6 s limit as the preflight; "Check again" (list header and row menu) repeats it. The last result is stored as the optional field `lastCheck: {at, ok}`. Decided: launcher design review, 2026-12-31.
+- Why: an opaque no-cors answer proves only that something answered at the address over the network, not that Orca runs there or that this device is paired [agent].
+- Consequence: the probes are the only network requests the launcher makes; a server that answers with an error page still shows "Reachable".
+
+### OWC-D31: pinned servers first, search above 8 servers
+
+- Decision: the row menu has Pin to top / Unpin (optional field `pinned: true`). The list shows pinned servers first, then the rest by last opened, never opened last in the order added. A search field over name and address appears only when more than 8 servers are saved; `/` or Ctrl+F focuses it. Decided: launcher design review, 2026-12-31.
+- Why: daily servers stay above test servers without a second list; up to 8 rows fit without scrolling at the minimum window, so a search field there would only add noise [agent].
+
+### OWC-D32: auto-open countdown of 2 s
+
+- Decision: the auto-open countdown is 2 s (was 1.2 s in OWC-D10), shown in the hero with the server name, a progress bar, the remaining time and Cancel focused. Any key (Esc, Shift, Ctrl, Alt or typing) or Cancel stops it and moves focus to the first row. With reduced motion the bar is hidden and the time is text only. Decided: launcher design review, 2026-12-31 (board frame `A-countdown-2s`).
+- Why: 1.2 s was too short to read which server is opening and react to it [agent].
+- Consequence: a start with auto-open on takes about 0.8 s longer before the server opens.
