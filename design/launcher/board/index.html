@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launcher redesign, sketch board</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header class="bd-head">
+  <div class="bd-title"><img src="../../../app/icons/icon.svg" alt="" width="28" height="28"><div><h1>Launcher redesign</h1><p>Sketch board: every screen in three directions, light and dark. Fake data only.</p></div></div>
+  <div id="controls" class="bd-controls" role="toolbar" aria-label="Board view">
+    <div class="seg" role="group" aria-label="Theme"><span>Theme</span>
+      <button data-k="theme" data-v="both">Both</button><button data-k="theme" data-v="light">Light</button><button data-k="theme" data-v="dark">Dark</button></div>
+    <div class="seg" role="group" aria-label="Direction"><span>Direction</span>
+      <button data-k="dir" data-v="all">All</button><button data-k="dir" data-v="A">A</button><button data-k="dir" data-v="B">B</button><button data-k="dir" data-v="C">C</button></div>
+    <div class="seg" role="group" aria-label="Scale"><span>Scale</span>
+      <button data-k="scale" data-v="0.35">35 %</button><button data-k="scale" data-v="0.5">50 %</button><button data-k="scale" data-v="0.75">75 %</button><button data-k="scale" data-v="1">100 %</button></div>
+    <label class="chk"><input id="rm-toggle" type="checkbox"> Reduced motion</label>
+  </div>
+</header>
+<div class="bd-wrap">
+  <nav id="nav" class="bd-nav" aria-label="Screens"></nav>
+  <main id="board" class="bd-main"></main>
+</div>
+<script src="board.js"></script>
+</body>
+</html>
