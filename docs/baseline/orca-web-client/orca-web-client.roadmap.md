@@ -4,7 +4,7 @@ pack: "orca-web-client"
 document: "roadmap"
 status: "active"
 updated: "2026-12-31"
-code_ref: "6f9716e"
+code_ref: "bea9a86"
 ---
 
 # Orca Web Client: roadmap
@@ -80,7 +80,7 @@ code_ref: "6f9716e"
 
 - Goal: replace the one-column launcher with the direction picked on the sketch board (`design/launcher/board/`): direction A "Centred card" with the https fix from C, the add preview and bulleted causes from B, remove with undo and a 2 s countdown (OWC-D28 to OWC-D32). Keep storage schema v1, the never-stored pairing code, the framed guard, `#switch`, the preflight and `location.replace` navigation.
 - Gate: `pnpm test` passes; the headless check `app/test/launcher-ui.mjs` passes end to end (add, connect to a stub server, switch back, rename, pin and remove persist across a reload); captures of every state in light and dark at 800 x 560 and 960 x 640, plus 400 px, look finished next to their board frames; AA contrast in both themes.
-- Status: complete, 2026-12-31. `pnpm test`: 31 of 31 pass (12 new model tests). `node test/launcher-ui.mjs`: every check passes, including old v1 data loading unchanged, the `window.name` marker, the one-shot pairing fragment, the inert page while connecting, the 2 s countdown and the dialog focus trap. 72 captures with the board mapping, the deviations and the contrast table: `design/launcher/build/README.md`. The packaged-app scripts were updated for the new DOM (`#list li` count) but not run against a built exe in this phase.
+- Status: complete, 2026-12-31. `pnpm test`: 31 of 31 pass (12 new model tests). `node test/launcher-ui.mjs`: every check passes, including old v1 data loading unchanged, the `window.name` marker, the one-shot pairing fragment, the inert page while connecting, the 2 s countdown and the dialog focus trap. 72 captures with the board mapping, the deviations and the contrast table: `design/launcher/build/README.md`. The packaged-app scripts were updated for the new DOM (`#list li` count). Packaged run, 2026-12-31, version 0.2.0 (`cd app; pwsh -File build.ps1`): `dist/Orca Web Client.exe` 8,526,336 bytes, SHA-256 `6FF0EE538EF312EDDACB582BC1DC8BBE120293FA4265571DFB4AEA77CFDD6544`. ASCII and UTF-16LE scans found no user name, computer name, profile path, repository or parent folder name, account handle or email; the only drive paths are the `O:\inject\owc-*.js` remap residue (OWC-D26) and byte noise in machine code, the same as in 0.1.2. Against the local simulation only, with a throwaway WebView2 profile and the window minimised without activation: `e2e-switch.mjs` passes every check (first start, add and connect, switch by shortcut and by tab without a countdown, per-origin storage, duplicate refused, restart auto-open in 2.4 s, Escape keeps the launcher); `e2e-access.mjs` passes 3 of 3 after its two login-link clicks moved to DOM clicks, because CDP mouse clicks are lost while the window is minimised (5 of 6 runs stalled before). Not run: `e2e-links.mjs` (hands links to the default browser, which opens a window in front and contacts real hosts) and `e2e-server.mjs` (needs a real server).
 
 ## Risks
 
@@ -100,4 +100,4 @@ code_ref: "6f9716e"
 
 ## Next action
 
-The notification icon fix (OWC-D27, fixed `toast-icon.png` path) is built locally into `dist/Orca Web Client.exe` but not released; released 0.1.2 shows notifications without an icon. Confirm on screen that a notification shows the new icon and that the redesigned launcher (OWC-P9) runs in the built exe (`node test/e2e-switch.mjs`), then publish it as 0.1.3 and mark 0.1.2 on its release page. After that: the owner-approved real-input batch for OWC-P8 ("Needs real input" in `docs/parity-checklist.md`).
+Version 0.2.0 (the redesigned launcher of OWC-P9 and the notification icon fix of OWC-D27) is built and checked in the packaged app (OWC-P9 status), with release notes and the `OrcaWebClient-0.2.0-x64.exe` asset ready but not published. Publish it as v0.2.0 and mark 0.1.2 on its release page; the notification icon on screen and the default-browser link hand-off stay not verified. After that: the owner-approved real-input batch for OWC-P8 ("Needs real input" in `docs/parity-checklist.md`).

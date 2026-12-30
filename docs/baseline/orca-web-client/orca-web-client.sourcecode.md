@@ -4,7 +4,7 @@ pack: "orca-web-client"
 document: "sourcecode"
 status: "active"
 updated: "2026-12-31"
-code_ref: "6f9716e"
+code_ref: "bea9a86"
 ---
 
 # Orca Web Client: source code
@@ -37,4 +37,4 @@ code_ref: "6f9716e"
 - `cd app; pnpm test`: 31 unit tests.
 - `node test/launcher-ui.mjs [--shots <dir>]`: serves `app/launcher/` on loopback, drives Edge headless with a temporary profile against a stub server, checks the launcher end to end and optionally writes the captures (`design/launcher/build/`).
 - `OWC_ALLOW_WIPE=1 node test/e2e-server.mjs --url https://<your-orca>.example.com` (with `PAIRING_LINK_FILE` for a fresh pairing): deletes the app profile, pairs through the launcher and checks every inject and bridge operation.
-- `node test/e2e-switch.mjs`, `e2e-links.mjs`, `e2e-access.mjs`: local simulation; needs `openssl` on PATH or `OPENSSL`.
+- `node test/e2e-switch.mjs`, `e2e-links.mjs`, `e2e-access.mjs`: local simulation; needs `openssl` on PATH or `OPENSSL`. Each deletes the app profile first, so it needs `OWC_ALLOW_WIPE=1`; `e2e-links.mjs` opens external links in the default browser. `e2e-access.mjs` clicks the login links through the DOM, so it also runs with the window minimised.
