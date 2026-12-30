@@ -13,7 +13,7 @@ killApp(EXE_NAME); wipeProfile();
 const { child, cdp } = await launch(exePath(), { sim: false, keepRunning: keep });
 const out = {};
 await waitFor(cdp, "!!document.getElementById('input')");
-out.firstRunShowsEmptyList = await cdp.eval("document.getElementById('list').children.length === 0 && document.getElementById('opening').hidden");
+out.firstRunShowsEmptyList = await cdp.eval("document.querySelectorAll('#list li').length === 0 && document.getElementById('opening').hidden");
 await cdp.eval(`document.getElementById('input').value=${JSON.stringify(link)}; document.getElementById('add-connect').click(); true`);
 await waitFor(cdp, `location.origin===${JSON.stringify(new URL(url).origin)} && !!document.documentElement.dataset.orcaWebClient`, 40000);
 await sleep(1500);

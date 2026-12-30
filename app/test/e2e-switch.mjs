@@ -26,7 +26,7 @@ killApp("Orca Web Client.exe"); wipeProfile();
 // Run 1: add A, connect, store per-origin data.
 let { child, cdp } = await launch(EXE);
 await waitFor(cdp, "!!document.getElementById('input')");
-out.firstStartShowsList = await cdp.eval(`document.getElementById('opening').hidden && document.getElementById('list').children.length===0`);
+out.firstStartShowsList = await cdp.eval(`document.getElementById('opening').hidden && document.querySelectorAll('#list li').length===0`);
 await cdp.eval(`document.getElementById('input').value='${A}'; document.getElementById('add-connect').click(); true`);
 await waitFor(cdp, `location.origin==='${A}' && !!window.__t`);
 await cdp.eval(`__t.store()`);
@@ -47,7 +47,7 @@ const strip = await cdp.eval(`(()=>{const r=document.getElementById("orca-web-cl
 out.tabVisibleStripPx = strip.visiblePx;
 await cdp.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: strip.x, y: strip.y }); await sleep(300);
 const h = await cdp.eval("innerHeight"); await cdp.click(strip.x, h - 8);
-await waitFor(cdp, `location.origin==='http://tauri.localhost' && document.getElementById('list').children.length===2`);
+await waitFor(cdp, `location.origin==='http://tauri.localhost' && document.querySelectorAll('#list li').length===2`);
 out.launcherList = await cdp.eval(`[...document.querySelectorAll('#list li')].map(li=>li.querySelector('.url').textContent+(li.querySelector('.badge')?' (last used)':''))`);
 out.dedupe = await cdp.eval(`(()=>{document.getElementById('input').value='${A.toUpperCase().replace("HTTPS","https")}/web-index.html'; document.getElementById('add-only').click(); return {count: JSON.parse(localStorage.getItem('orca.webclient.launcher.v1')).servers.length, msg: document.getElementById('msg').textContent}})()`);
 out.storedSchema = await cdp.eval(`(()=>{const s=JSON.parse(localStorage.getItem('orca.webclient.launcher.v1')); return {keys:Object.keys(s), serverKeys:Object.keys(s.servers[0])}})()`);
