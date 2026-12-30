@@ -11,9 +11,10 @@ await waitFor(cdp, "!!document.getElementById('input')");
 await cdp.eval(`document.getElementById('input').value='https://orca-sim.example.test:${PORT}'; document.getElementById('add-connect').click(); true`);
 await waitFor(cdp, `location.host.startsWith('myteam.cloudflareaccess.com') && !!document.getElementById('idp') && document.documentElement.dataset.orcaWebClient==='1'`);
 const onLogin = await cdp.eval(`({href:location.href.replace(/\\?.*/,'?...'), tab: !!document.getElementById('orca-web-client-switch'), inject: document.documentElement.dataset.orcaWebClient||null})`);
-await cdp.clickSelector("#idp");
+// DOM clicks: CDP mouse clicks are lost while the window is minimised.
+await cdp.eval(`document.getElementById("idp").click(); true`);
 await waitFor(cdp, `location.host.startsWith('accounts.google.com') && !!document.getElementById('cont') && document.documentElement.dataset.orcaWebClient==='1'`);
-await cdp.clickSelector("#cont"); 
+await cdp.eval(`document.getElementById("cont").click(); true`); 
 await waitFor(cdp, `location.host==='orca-sim.example.test:${PORT}' && !!window.__t`, 25000);
 await sleep(800);
 const cookies = (await cdp.send("Network.getAllCookies")).cookies.filter((c) => c.name === "CF_Authorization").map((c) => ({ domain: c.domain, secure: c.secure, httpOnly: c.httpOnly, sameSite: c.sameSite }));
