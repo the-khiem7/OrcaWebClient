@@ -4,42 +4,240 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orca Web Client</title>
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="launcher.css">
 </head>
 <body>
-<main>
-  <h1>Orca Web Client</h1>
-  <p class="sub">Connect to an Orca server. Add a server address or paste a pairing link.</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs><style>symbol { overflow: visible }</style></defs>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="7" rx="2" /><rect x="3.5" y="13" width="17" height="7" rx="2" /><path d="M7.5 7.5h.01M7.5 16.5h.01M12 7.5h4.5M12 16.5h4.5" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11.4" width="11" height="6.2" rx="3.1" transform="rotate(-45 9.5 14.5)" /><rect x="9" y="6.4" width="11" height="6.2" rx="3.1" transform="rotate(-45 14.5 9.5)" /></symbol>
+<symbol id="i-pair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.3" y="12.8" width="10" height="5.8" rx="2.9" transform="rotate(-45 8.3 15.7)" /><rect x="8.7" y="7.4" width="10" height="5.8" rx="2.9" transform="rotate(-45 13.7 10.3)" /><path d="M19.5 2.5v3M18 4h3" /></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M8.2 12.3l2.6 2.6 5-5.2" /></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.6a2 2 0 0 1 3.4 0l7.1 12.4a2 2 0 0 1-1.7 3H4.9a2 2 0 0 1-1.7-3z" /><path d="M12 9.5v4M12 16.6h.01" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M19.3 3.6v3.6h-3.6" /></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="5.5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="18.5" r="1.6" /></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l.9-3.9L15.6 5.4a2.1 2.1 0 0 1 3 3L8.4 18.6z" /><path d="M13.8 7.2l3 3M13.5 19.5h6" /></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V5.2c0-.4.3-.7.7-.7h3.6c.4 0 .7.3.7.7V7" /><path d="M6.5 7l.8 11.3A1.8 1.8 0 0 0 9.1 20h5.8a1.8 1.8 0 0 0 1.8-1.7L17.5 7" /><path d="M10.3 11v5M13.7 11v5" /></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4h7M10 4v4.8L6.8 13h10.4L14 8.8V4" /><path d="M12 13v7" /></symbol>
+<symbol id="i-pin-fill" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4h7M10 4v4.8L6.8 13h10.4L14 8.8V4z" /><path d="M12 13v7" fill="none" /></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20" /><circle cx="15" cy="7.5" r="2.5" /><circle cx="9" cy="16.5" r="2.5" /></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.2" /><path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M17.5 10h.01M8 14h8" /></symbol>
+<symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5h6v6M19.5 4.5l-8.5 8.5" /><path d="M17.5 14v3.8a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V8.2a1.7 1.7 0 0 1 1.7-1.7H10" /></symbol>
+<symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 1.8" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.3" /><path d="M15.5 15.5l4.5 4.5" /></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5L4.5 9.5l4 4" /><path d="M4.5 9.5h10a5 5 0 0 1 0 10H11" /></symbol>
+<symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h11M11.5 7.5L16 12l-4.5 4.5" /><path d="M14 4.5h3.8a1.7 1.7 0 0 1 1.7 1.7v11.6a1.7 1.7 0 0 1-1.7 1.7H14" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2" /><path d="M15.5 5.6v-.3a.8.8 0 0 0-.8-.8H6.3a1.8 1.8 0 0 0-1.8 1.8v8.4a.8.8 0 0 0 .8.8h.3" /></symbol>
+<symbol id="i-unreachable" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.2a12 12 0 0 1 5-2.6M14.5 6.4a12 12 0 0 1 6 2.8M7 12.8a7 7 0 0 1 3-1.6M15.3 11.6a7 7 0 0 1 1.7 1.2" /><path d="M12 17.5h.01M4.5 4l15 16" /></symbol>
+<symbol id="i-address" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3" /><path d="M7 12h.01M10.5 12h6.5" /></symbol>
+</svg>
 
-  <section id="opening" hidden aria-live="polite">
-    <p><span id="opening-text"></span></p>
-    <button id="opening-cancel" type="button">Cancel</button>
-  </section>
+<div class="a">
+<div class="a-card" id="card">
 
-  <section id="add">
-    <label for="input">Server address or pairing link</label>
-    <input id="input" type="text" autocomplete="off" spellcheck="false"
-           placeholder="https://your-orca.example.com or a pairing link">
-    <div class="row">
-      <button id="add-connect" type="button" class="primary">Add and connect</button>
-      <button id="add-only" type="button">Add only</button>
+  <!-- First run: no saved servers -->
+  <div id="view-first" class="a-first" hidden>
+    <img class="mark" src="mark.svg" alt="">
+    <div>
+      <h1>Connect to an Orca server</h1>
+      <p class="lead">Paste the address of a running Orca server, or a pairing link. Saved servers wait here for next time.</p>
     </div>
-    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    <div id="slot-first"></div>
+    <div class="teach">
+      <div class="ti"><span class="tic"><svg class="ic ic-18" aria-hidden="true"><use href="#i-address"/></svg></span><div><div class="tt">A server address</div><div class="td"><span class="code">https://studio.example.com</span> or <span class="code">localhost:6790</span>. Saved on this device.</div></div></div>
+      <div class="ti"><span class="tic"><svg class="ic ic-18" aria-hidden="true"><use href="#i-pair"/></svg></span><div><div class="tt">A pairing link</div><div class="td">Run <span class="code">orca pair</span> on the machine that runs Orca and paste the link. Used once, never saved.</div></div></div>
+      <div class="ti"><span class="tic"><svg class="ic ic-18" aria-hidden="true"><use href="#i-keyboard"/></svg></span><div><div class="tt">Switch later</div><div class="td">Inside a server, press <span class="keys"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">Alt</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">S</kbd></span> to come back to this list.</div></div></div>
+    </div>
+  </div>
+
+  <!-- Saved servers -->
+  <div id="view-list" class="a-view" hidden>
+    <header class="a-head" id="head">
+      <img class="mark" src="mark.svg" alt=""><span class="a-app">Orca Web Client</span><span class="sp"></span>
+      <button id="open-settings" type="button" class="btn-icon lg" aria-label="Settings" title="Settings"><svg class="ic ic-18" aria-hidden="true"><use href="#i-settings"/></svg></button>
+    </header>
+    <div id="banner" class="a-banner" hidden><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span id="banner-text"></span></div>
+    <div id="save-err" class="a-banner warn" role="alert" hidden><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span id="save-err-text"></span></div>
+    <div class="a-body" id="body">
+
+      <section id="hero" class="a-hero" hidden>
+        <span class="mono h0" id="hero-mono" style="--s:44px" aria-hidden="true"></span>
+        <div class="who">
+          <span class="cap" id="hero-cap">Last used</span>
+          <span class="nm trunc" id="hero-name"></span>
+          <span class="url" id="hero-url"></span>
+          <span class="meta"><span class="st st-unk" id="hero-st"><i class="dot"></i><span></span></span><span aria-hidden="true">·</span><span id="hero-time"></span></span>
+        </div>
+        <div class="act"><button id="hero-open" type="button" class="btn btn-primary btn-lg"><svg class="ic" aria-hidden="true" id="hero-open-ic"><use href="#i-open"/></svg><span id="hero-open-text">Open</span><kbd class="kbd" id="hero-open-kbd">Enter</kbd></button></div>
+      </section>
+
+      <section id="opening" class="a-hero stack" hidden aria-live="polite">
+        <div class="line">
+          <span class="mono h0" id="cd-mono" style="--s:44px" aria-hidden="true"></span>
+          <div class="who"><span class="cap accent" id="opening-text">Opening in 2.0 s</span><span class="nm trunc" id="cd-name"></span><span class="url" id="cd-url"></span></div>
+          <div class="act"><button id="opening-cancel" type="button" class="btn btn-lg">Cancel <kbd class="kbd">Esc</kbd></button></div>
+        </div>
+        <p class="hint">Opens the server you used last. Press Esc, or any key, to stay on this page.</p>
+        <div class="bar"><i id="cd-bar"></i></div>
+      </section>
+
+      <section id="connecting" class="a-hero stack" hidden aria-live="polite">
+        <div class="line">
+          <span class="mono h0" id="cn-mono" style="--s:44px" aria-hidden="true"></span>
+          <div class="who"><span class="cap">Connecting</span><span class="nm trunc" id="cn-name"></span><span class="url" id="cn-url"></span></div>
+          <div class="act"><button id="cn-cancel" type="button" class="btn btn-lg">Cancel <kbd class="kbd">Esc</kbd></button></div>
+        </div>
+        <div class="steps" id="cn-steps">
+          <span class="stp done"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg> Address</span><i class="ln"></i>
+          <span class="stp now" id="cn-wait"><i class="spin"></i> <span id="cn-wait-text">Waiting for an answer</span></span><i class="ln"></i>
+          <span class="stp" id="cn-open"><i class="num">3</i> Open</span>
+        </div>
+      </section>
+
+      <section id="unreachable" class="a-hero err" role="alert" hidden>
+        <div class="line">
+          <span class="mono h0" id="er-mono" style="--s:44px" aria-hidden="true"></span>
+          <div class="who"><span class="cap err-cap"><svg class="ic ic-14" aria-hidden="true"><use href="#i-alert"/></svg> Not reachable</span><span class="nm trunc" id="er-title"></span><span class="url" id="er-url"></span></div>
+        </div>
+        <div class="er-body">
+          <p>Nothing answered at <span class="code" id="er-origin"></span> within 6 seconds. Common causes:</p>
+          <ul class="causes"><li>The Orca runtime or its tunnel is not running</li><li>The server address changed</li><li>This device is offline</li></ul>
+        </div>
+        <div class="acts">
+          <button id="er-retry" type="button" class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#i-retry"/></svg> Retry</button>
+          <button id="er-anyway" type="button" class="btn"><svg class="ic" aria-hidden="true"><use href="#i-external"/></svg> Open anyway</button>
+          <button id="er-edit" type="button" class="btn btn-ghost"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg> Edit address</button>
+        </div>
+        <p class="hint">Open anyway skips this check. If the server is down, the window shows the browser's error page.</p>
+      </section>
+
+      <div id="slot-list"></div>
+
+      <section class="a-list" id="servers" aria-labelledby="servers-title">
+        <div class="a-list-head">
+          <h2 id="servers-title">Servers <span class="count" id="count"></span></h2><span class="sp"></span>
+          <button id="check-again" type="button" class="btn btn-ghost btn-sm" title="Check every server again"><svg class="ic ic-14" aria-hidden="true"><use href="#i-retry"/></svg> Check again</button>
+          <button id="add-open" type="button" class="btn btn-sm"><svg class="ic ic-14" aria-hidden="true"><use href="#i-plus"/></svg> Add server</button>
+        </div>
+        <div class="field sm plain search" id="search-wrap" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="search" type="search" autocomplete="off" spellcheck="false" aria-label="Search servers" aria-keyshortcuts="/ Control+F">
+          <kbd class="kbd">/</kbd>
+        </div>
+        <div class="a-scroll" id="scroll">
+          <div id="list" aria-labelledby="servers-title"></div>
+          <p id="no-match" class="no-match" hidden></p>
+        </div>
+      </section>
+    </div>
+    <footer class="a-foot" id="foot">
+      <span class="keys"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">Alt</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">S</kbd></span><span>returns here from a server</span><span class="sp"></span>
+      <button id="open-shortcuts" type="button" class="link">Shortcuts</button>
+    </footer>
+  </div>
+
+  <!-- Settings -->
+  <div id="view-settings" class="a-view" hidden>
+    <header class="a-head">
+      <button id="settings-back" type="button" class="btn btn-ghost btn-sm"><svg class="ic ic-14" aria-hidden="true"><use href="#i-chevron-left"/></svg> Servers</button>
+      <h1 class="a-app" id="settings-title">Settings</h1>
+    </header>
+    <div class="a-set">
+      <div class="settings">
+        <section aria-labelledby="set-start"><h2 id="set-start">Start</h2>
+          <div class="set-row">
+            <div class="sx"><b id="auto-open-label">Open the last used server when the app starts</b><span class="hint" id="auto-open-hint">A short countdown runs first. Press Esc to stay on this page.</span></div>
+            <button id="auto-open" type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="auto-open-label" aria-describedby="auto-open-hint"></button>
+          </div>
+        </section>
+        <section aria-labelledby="set-keys" id="shortcuts"><h2 id="set-keys">Shortcuts</h2>
+          <div class="keys-table">
+            <span>Come back to this list from a server</span><span class="keys"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">Alt</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">S</kbd></span>
+            <span>Hide or show the switch tab on a server</span><span class="keys"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">Alt</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">H</kbd></span>
+            <span>Move through the list</span><span class="keys"><kbd class="kbd" aria-label="Up">↑</kbd><kbd class="kbd" aria-label="Down">↓</kbd></span>
+            <span>Open the selected server</span><span class="keys"><kbd class="kbd">Enter</kbd></span>
+            <span>Rename / Remove / Actions</span><span class="keys"><kbd class="kbd">F2</kbd><kbd class="kbd">Del</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">F10</kbd></span>
+            <span>Search the list (more than 8 servers)</span><span class="keys"><kbd class="kbd">/</kbd></span>
+          </div>
+        </section>
+        <section aria-labelledby="set-about"><h2 id="set-about">About</h2><p class="hint">Orca Web Client. The server list is stored on this device only. Pairing codes are never stored.</p></section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add form: moved between the first-run view and the list view -->
+  <section id="add" class="a-add" aria-labelledby="add-title">
+    <div class="top"><h2 id="add-title">Add a server</h2><button id="add-close" type="button" class="btn-icon" aria-label="Close" title="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div>
+      <label class="lbl" for="input">Server address or pairing link</label>
+      <div class="field" id="field">
+        <svg class="ic lead" aria-hidden="true"><use id="field-icon" href="#i-link"/></svg>
+        <input id="input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="input-err detect msg"
+               placeholder="https://studio.example.com or a pairing link">
+      </div>
+      <div id="detect" class="finfo" hidden>
+        <span class="tag neutral" id="detect-tag"><svg class="ic ic-14" aria-hidden="true"><use id="detect-icon" href="#i-server"/></svg><span id="detect-kind"></span></span>
+        <span id="detect-text"></span>
+      </div>
+      <p id="input-err" class="ferr" hidden><svg class="ic ic-14" aria-hidden="true"><use href="#i-alert"/></svg><span id="input-err-text"></span></p>
+      <div id="fix" class="acts fix" hidden><button id="fix-btn" type="button" class="btn btn-sm"><svg class="ic ic-14" aria-hidden="true"><use href="#i-arrow-right"/></svg> Use <span class="code" id="fix-text"></span></button></div>
+      <div id="msg-row" class="finfo" hidden><svg class="ic ic-14" aria-hidden="true"><use id="msg-icon" href="#i-info"/></svg><span id="msg" class="msg" role="status" aria-live="polite"></span><button id="dup-open" type="button" class="btn btn-sm" hidden><svg class="ic ic-14" aria-hidden="true"><use href="#i-open"/></svg> <span id="dup-open-text">Open</span></button></div>
+    </div>
+    <div id="preview" hidden>
+      <div class="lbl sub">Will appear in the list as</div>
+      <div class="summary"><span class="mono h0" id="pv-mono" style="--s:32px" aria-hidden="true"></span><span class="who"><span class="nm trunc" id="pv-name"></span><span class="url" id="pv-url"></span></span><span class="st st-unk" id="pv-st"><i class="dot"></i><span></span></span></div>
+    </div>
+    <div class="acts" id="add-acts">
+      <button id="add-connect" type="button" class="btn btn-primary"><span id="add-connect-text">Add and open</span><kbd class="kbd">Enter</kbd></button>
+      <button id="add-only" type="button" class="btn">Save only</button>
+    </div>
   </section>
 
-  <section id="servers">
-    <h2>Servers</h2>
-    <p id="empty" class="muted" hidden>No servers yet.</p>
-    <ul id="list"></ul>
-  </section>
+  <div id="menu" class="menu" role="menu" hidden>
+    <button type="button" class="mi" role="menuitem" data-act="open"><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg> Open<kbd class="kbd">Enter</kbd></button>
+    <button type="button" class="mi" role="menuitem" data-act="rename"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg> Rename<kbd class="kbd">F2</kbd></button>
+    <button type="button" class="mi" role="menuitem" data-act="pin"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> <span data-pin-text>Pin to top</span></button>
+    <button type="button" class="mi" role="menuitem" data-act="copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Copy address</button>
+    <button type="button" class="mi" role="menuitem" data-act="edit"><svg class="ic" aria-hidden="true"><use href="#i-address"/></svg> Edit address</button>
+    <button type="button" class="mi" role="menuitem" data-act="check"><svg class="ic" aria-hidden="true"><use href="#i-retry"/></svg> Check again</button>
+    <div class="sep" role="separator"></div>
+    <button type="button" class="mi danger" role="menuitem" data-act="remove"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Remove<kbd class="kbd">Del</kbd></button>
+  </div>
+  <div id="menu-scrim" class="menu-scrim" hidden></div>
 
-  <section class="options">
-    <label><input id="auto-open" type="checkbox"> Open the last used server when the app starts</label>
-    <p class="muted">Inside a server, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> to return here.
-      <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> hides or shows the small switch tab.</p>
-  </section>
-</main>
+  <div id="toast" class="toast" role="status" hidden>
+    <span class="tt" id="toast-text"></span>
+    <button id="toast-undo" type="button" class="undo"><svg class="ic ic-14" aria-hidden="true"><use href="#i-undo"/></svg> Undo</button>
+    <button id="toast-close" type="button" class="btn-icon x" aria-label="Dismiss" title="Dismiss"><svg class="ic ic-14" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <i class="tbar" id="toast-bar"></i>
+  </div>
+</div>
+</div>
+
+<dialog id="dlg-edit" class="dialog" aria-labelledby="dlg-edit-title" aria-describedby="dlg-edit-desc">
+  <form method="dialog" id="dlg-edit-form">
+    <h2 id="dlg-edit-title">Edit address</h2>
+    <p id="dlg-edit-desc">Changes where <b id="dlg-edit-name"></b> points. The name and the place in the list stay.</p>
+    <div>
+      <label class="lbl" for="dlg-edit-input">Server address</label>
+      <div class="field" id="dlg-edit-field"><svg class="ic lead" aria-hidden="true"><use href="#i-server"/></svg><input id="dlg-edit-input" type="text" autocomplete="off" spellcheck="false" aria-describedby="dlg-edit-err"></div>
+      <p id="dlg-edit-err" class="ferr" hidden><svg class="ic ic-14" aria-hidden="true"><use href="#i-alert"/></svg><span id="dlg-edit-err-text"></span></p>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn" id="dlg-edit-cancel">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="dlg-edit-save" value="save">Save address</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="parse.js"></script>
+<script src="model.js"></script>
 <script src="launcher.js"></script>
 </body>
 </html>
