@@ -28,17 +28,20 @@ The address must be `https://` (the app also accepts `http://localhost:<port>` f
 
 ## First run
 
-1. Start `Orca Web Client.exe`. The launcher page opens.
-2. Paste the server address (`https://<your-orca>.example.com`) or the whole pairing link into the field and choose **Add and connect**. A pasted pairing link is used once to pair and is not stored by the launcher.
-3. Orca Web loads in the window and pairs. From then on the app opens this server by itself when it starts. A 1.2 second countdown is shown first. Press **Escape**, Shift, Ctrl or Alt (or click **Cancel**) to stay on the launcher.
+1. Start `Orca Web Client.exe`. The launcher page opens with one field.
+2. Paste the server address (`https://<your-orca>.example.com`) or the whole pairing link (from `orca pair` on the machine that runs Orca). The page checks it as you type: it shows the kind of input, the address that will be saved, a preview of the new list row and whether the address answers. For an `http://` address on a public host it offers a one-click **Use https://...** fix. A pasted pairing link is used once to pair and is not stored by the launcher.
+3. Choose **Connect** (or press Enter). The page shows the connection steps on the server and a **Cancel** button (Esc). If nothing answers within 6 seconds, it explains the likely causes and offers **Retry**, **Open anyway** (skips the check) and **Edit address**.
+4. Orca Web loads in the window and pairs. From then on the app opens the last used server by itself when it starts, after a 2 second countdown. Press any key, such as **Escape**, Shift, Ctrl or Alt, or click **Cancel**, to stay on the launcher. The countdown can be turned off in **Settings**.
 
 Pairing is stored by Orca Web in the app's WebView2 profile (`%APPDATA%\Orca Web Client`), per server address, as it is in a browser. Deleting that folder removes all pairings.
 
 ## Switching servers
 
-- Press **Ctrl+Alt+Shift+S**, or hover the small **Switch server** tab at the bottom centre of the window and click it. This opens the launcher with your server list.
-- In the list you can **Open**, **Rename** and **Remove** a server, and turn off "Open the last used server when the app starts". Removing a server does not delete its pairing from the profile.
-- **Ctrl+Alt+Shift+H** hides or shows the Switch server tab.
+- Press **Ctrl+Alt+Shift+S**, or hover the small **Switch server** tab at the bottom centre of the window and click it. The launcher opens with your server list, names the server you came from and offers **Back to** that server. No countdown runs.
+- The last used server sits at the top with **Open**. Below it, pinned servers come first, then the others by when they were last opened. Each row shows a reachability dot (Reachable, Not reachable, Checking or Not checked; it only means that something answered at the address) and when the server was last opened. **Check again** repeats the check.
+- Click a row or press Enter to open it. Up and Down move through the list. The row menu (the ... button, Shift+F10 or the menu key) has **Rename** (F2, inline), **Pin to top**, **Copy address**, **Edit address**, **Check again** and **Remove** (Delete). Removing shows **Undo** for 6 seconds and does not delete the server's pairing from the profile.
+- With more than 8 servers a search field appears; press `/` or Ctrl+F to use it.
+- **Ctrl+Alt+Shift+H** hides or shows the Switch server tab. **Settings** lists every shortcut.
 
 ## Cloudflare Access
 
