@@ -100,4 +100,4 @@ code_ref: "bea9a86"
 
 ## Next action
 
-Version 0.2.0 (the redesigned launcher of OWC-P9 and the notification icon fix of OWC-D27) is built and checked in the packaged app (OWC-P9 status), with release notes and the `OrcaWebClient-0.2.0-x64.exe` asset ready but not published. Publish it as v0.2.0 and mark 0.1.2 on its release page; the notification icon on screen and the default-browser link hand-off stay not verified. After that: the owner-approved real-input batch for OWC-P8 ("Needs real input" in `docs/parity-checklist.md`).
+Version 0.2.0 (the redesigned launcher of OWC-P9 and the notification icon fix of OWC-D27) is published as release v0.2.0 with `OrcaWebClient-0.2.0-x64.exe` (SHA-256 `6FF0EE538EF312EDDACB582BC1DC8BBE120293FA4265571DFB4AEA77CFDD6544`, checked on a fresh download) and its `.sha256` file; the 0.1.2 release page points to it. Still not verified: the notification icon on screen, the default-browser link hand-off, and the redesigned launcher against a live Orca server. After that: the owner-approved real-input batch for OWC-P8 ("Needs real input" in `docs/parity-checklist.md`).
