@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
+  <!-- Orca Web Client launcher icon set. Original drawings on a 24 px grid:
+       stroke 1.75, round caps and joins, no fill except dots, colour from currentColor.
+       Use: <svg class="ic" aria-hidden="true"><use href="icons.svg#i-server"/></svg> -->
+  <defs>
+    <style>symbol { overflow: visible }</style>
+  </defs>
+
+  <!-- server / host: two stacked units with a light and a slot each -->
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="4" width="17" height="7" rx="2"/>
+    <rect x="3.5" y="13" width="17" height="7" rx="2"/>
+    <path d="M7.5 7.5h.01M7.5 16.5h.01M12 7.5h4.5M12 16.5h4.5"/>
+  </symbol>
+
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14M5 12h14"/>
+  </symbol>
+
+  <!-- link / pairing: two pills that overlap on the diagonal -->
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="11.4" width="11" height="6.2" rx="3.1" transform="rotate(-45 9.5 14.5)"/>
+    <rect x="9" y="6.4" width="11" height="6.2" rx="3.1" transform="rotate(-45 14.5 9.5)"/>
+  </symbol>
+
+  <!-- pairing link: the pill pair with a spark, used for the "pairing link detected" state -->
+  <symbol id="i-pair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.3" y="12.8" width="10" height="5.8" rx="2.9" transform="rotate(-45 8.3 15.7)"/>
+    <rect x="8.7" y="7.4" width="10" height="5.8" rx="2.9" transform="rotate(-45 13.7 10.3)"/>
+    <path d="M19.5 2.5v3M18 4h3"/>
+  </symbol>
+
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12.5l4.5 4.5L19 7.5"/>
+  </symbol>
+
+  <!-- check in a ring, for completed steps -->
+  <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.5"/>
+    <path d="M8.2 12.3l2.6 2.6 5-5.2"/>
+  </symbol>
+
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.3 4.6a2 2 0 0 1 3.4 0l7.1 12.4a2 2 0 0 1-1.7 3H4.9a2 2 0 0 1-1.7-3z"/>
+    <path d="M12 9.5v4M12 16.6h.01"/>
+  </symbol>
+
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.5"/>
+    <path d="M12 11v5M12 8h.01"/>
+  </symbol>
+
+  <!-- retry: an open ring that turns clockwise into an arrowhead -->
+  <symbol id="i-retry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/>
+    <path d="M19.3 3.6v3.6h-3.6"/>
+  </symbol>
+
+  <!-- more / kebab -->
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <circle cx="12" cy="5.5" r="1.6"/>
+    <circle cx="12" cy="12" r="1.6"/>
+    <circle cx="12" cy="18.5" r="1.6"/>
+  </symbol>
+
+  <!-- edit: a pencil on a short base line -->
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 19.5l.9-3.9L15.6 5.4a2.1 2.1 0 0 1 3 3L8.4 18.6z"/>
+    <path d="M13.8 7.2l3 3M13.5 19.5h6"/>
+  </symbol>
+
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 7h15M9.5 7V5.2c0-.4.3-.7.7-.7h3.6c.4 0 .7.3.7.7V7"/>
+    <path d="M6.5 7l.8 11.3A1.8 1.8 0 0 0 9.1 20h5.8a1.8 1.8 0 0 0 1.8-1.7L17.5 7"/>
+    <path d="M10.3 11v5M13.7 11v5"/>
+  </symbol>
+
+  <!-- pin: a push pin with a flat head and a needle -->
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.5 4h7M10 4v4.8L6.8 13h10.4L14 8.8V4"/>
+    <path d="M12 13v7"/>
+  </symbol>
+
+  <!-- pin, filled head, for the pinned mark on a row -->
+  <symbol id="i-pin-fill" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.5 4h7M10 4v4.8L6.8 13h10.4L14 8.8V4z"/>
+    <path d="M12 13v7" fill="none"/>
+  </symbol>
+
+  <!-- settings: two sliders -->
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"/>
+    <circle cx="15" cy="7.5" r="2.5"/>
+    <circle cx="9" cy="16.5" r="2.5"/>
+  </symbol>
+
+  <symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="6" width="19" height="12" rx="2.2"/>
+    <path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M17.5 10h.01M8 14h8"/>
+  </symbol>
+
+  <!-- external: an arrow leaving a corner frame -->
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13.5 4.5h6v6M19.5 4.5l-8.5 8.5"/>
+    <path d="M17.5 14v3.8a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V8.2a1.7 1.7 0 0 1 1.7-1.7H10"/>
+  </symbol>
+
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>
+  </symbol>
+
+  <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.5 6l6 6-6 6"/>
+  </symbol>
+
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9.5l6 6 6-6"/>
+  </symbol>
+
+  <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.5 6l-6 6 6 6"/>
+  </symbol>
+
+  <!-- clock: recent / last opened -->
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.5"/>
+    <path d="M12 7.5V12l3 1.8"/>
+  </symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="10.8" cy="10.8" r="6.3"/>
+    <path d="M15.5 15.5l4.5 4.5"/>
+  </symbol>
+
+  <!-- undo: an arrow that turns back -->
+  <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.5 5.5L4.5 9.5l4 4"/>
+    <path d="M4.5 9.5h10a5 5 0 0 1 0 10H11"/>
+  </symbol>
+
+  <!-- open: arrow into a doorway, the primary "open server" action -->
+  <symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 12h11M11.5 7.5L16 12l-4.5 4.5"/>
+    <path d="M14 4.5h3.8a1.7 1.7 0 0 1 1.7 1.7v11.6a1.7 1.7 0 0 1-1.7 1.7H14"/>
+  </symbol>
+
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/>
+  </symbol>
+
+  <!-- return / enter key -->
+  <symbol id="i-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 5.5v5.3a3 3 0 0 1-3 3H5.5"/>
+    <path d="M9.5 9.8l-4 4 4 4"/>
+  </symbol>
+
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8.5" y="8.5" width="11" height="11" rx="2"/>
+    <path d="M15.5 5.6v-.3a.8.8 0 0 0-.8-.8H6.3a1.8 1.8 0 0 0-1.8 1.8v8.4a.8.8 0 0 0 .8.8h.3"/>
+  </symbol>
+
+  <!-- not reachable: a broken arc of signal with a slash -->
+  <symbol id="i-unreachable" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 9.2a12 12 0 0 1 5-2.6M14.5 6.4a12 12 0 0 1 6 2.8M7 12.8a7 7 0 0 1 3-1.6M15.3 11.6a7 7 0 0 1 1.7 1.2"/>
+    <path d="M12 17.5h.01M4.5 4l15 16"/>
+  </symbol>
+
+  <!-- globe-free address mark: a lock-less "address" tag, used beside the address field -->
+  <symbol id="i-address" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="6" width="18" height="12" rx="3"/>
+    <path d="M7 12h.01M10.5 12h6.5"/>
+  </symbol>
+
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3.8"/>
+    <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>
+  </symbol>
+
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/>
+  </symbol>
+</svg>
